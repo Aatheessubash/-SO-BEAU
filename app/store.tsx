@@ -1,0 +1,679 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import {
+  ArrowRight,
+  Search,
+  ShoppingBag,
+  Menu,
+  X,
+  ChevronDown,
+  ArrowUp,
+  ArrowUpRight,
+} from "lucide-react";
+import { inView, motion, MotionConfig } from "framer-motion";
+import {
+  fits,
+  featuredColour,
+  photo,
+  product,
+  business,
+  keyOf,
+  total,
+  readBag,
+  type Fit,
+  type Item,
+} from "./catalog";
+import { Shop, Summary } from "./shop";
+import { Campaign } from "./campaign";
+import { Details } from "./forms";
+
+const initial: Item = {
+  fit: "Women",
+  size: "M",
+  qty: 1,
+  colour: featuredColour.id,
+};
+const policies = {
+  "Privacy Policy":
+    "Your shopping bag is saved in this browser. Remove items to clear it. This preview checks contact and shipping details on your device without submitting them to SO BEAU.",
+  "Terms and Conditions":
+    "This storefront is a preview. Images and prices are illustrative. Checkout does not create a purchase or collect payment.",
+};
+type Panel =
+  | "How to measure"
+  | "Menu"
+  | "Search"
+  | "Shopping bag"
+  | "Checkout"
+  | keyof typeof policies;
+export default function Store({
+  collection,
+  colour,
+}: {
+  collection?: Fit;
+  colour?: string;
+}) {
+  const [bag, setBag] = useState<Item[]>([]);
+  const [item, set] = useState({
+    ...initial,
+    fit: collection ?? initial.fit,
+    colour: colour ?? initial.colour,
+  });
+  const [panel, open] = useState<Panel | null>(null);
+  const [direct, setDirect] = useState<Item | null>(null);
+  const [query, search] = useState("");
+  const [active, activate] = useState(collection ? "shop" : "home");
+  const dialog = useRef<HTMLDialogElement>(null);
+  const swipe = useRef<{ x: number; y: number } | null>(null);
+  useEffect(() => {
+    if (panel !== "Menu") return;
+    const desktop = matchMedia("(min-width: 960px)");
+    function dismiss() {
+      open(null);
+    }
+    desktop.addEventListener("change", dismiss);
+    window.addEventListener("popstate", dismiss);
+    return () => {
+      desktop.removeEventListener("change", dismiss);
+      window.removeEventListener("popstate", dismiss);
+    };
+  }, [panel]);
+  useEffect(() => {
+    if (
+      collection ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return;
+    const targets = document.querySelectorAll(
+      ".category, #about > div, #contact > div, #contact > form",
+    );
+    const belowFold = Array.from(targets).filter(
+      (element) => element.getBoundingClientRect().top >= window.innerHeight,
+    );
+    return inView(belowFold, (element) => {
+      element.classList.add("reveal");
+    });
+  }, [collection]);
+  useEffect(() => {
+    setBag(readBag());
+    function track() {
+      const current = Array.from(document.querySelectorAll("main section"))
+        .filter((el) => el.getBoundingClientRect().top < innerHeight * 0.36)
+        .pop();
+      activate(current?.id || "home");
+    }
+    track();
+    window.addEventListener("scroll", track);
+    return () => window.removeEventListener("scroll", track);
+  }, []);
+  useEffect(() => {
+    const el = dialog.current!;
+    if (panel) {
+      if (!el.open) el.showModal();
+      el.scrollTop = 0;
+
+      el.querySelector<HTMLElement>(
+        panel === "Search" ? "input" : "button",
+      )?.focus();
+    } else el.close();
+  }, [panel]);
+  function save(items: Item[]) {
+    setBag(items);
+    try {
+      localStorage.setItem("so-beau", JSON.stringify(items));
+    } catch {}
+  }
+  function buy(now: boolean) {
+    if (now) {
+      setDirect(item);
+      open("Checkout");
+      return;
+    }
+    const match = bag.find((i) => keyOf(i) === keyOf(item));
+    save(
+      match
+        ? bag.map((i) => (i === match ? { ...i, qty: i.qty + item.qty } : i))
+        : [...bag, item],
+    );
+    open("Shopping bag");
+  }
+  const links = ["Home", "Collections", ...fits, "About", "Contact"].map(
+    (label) => {
+      const fit = fits.find((f) => f === label);
+      const id = label.toLowerCase();
+      return (
+        <Link
+          key={label}
+          href={fit ? "/" + id : "/#" + id}
+          aria-current={
+            fit
+              ? collection === fit
+                ? "page"
+                : undefined
+              : active === id
+                ? "location"
+                : undefined
+          }
+          onClick={(event) => {
+            if (
+              event.ctrlKey ||
+              event.metaKey ||
+              event.shiftKey ||
+              event.altKey
+            )
+              return;
+            if (panel === "Menu") dialog.current?.close();
+            open(null);
+            if (!fit && !collection && location.hash === "#" + id) {
+              event.preventDefault();
+              document.getElementById(id)?.scrollIntoView();
+            }
+          }}
+        >
+          {label}
+        </Link>
+      );
+    },
+  );
+  const results = fits
+    .flatMap((fit) => product.colours.map((c) => ({ fit, ...c })))
+    .filter((c) =>
+      query
+        .toLowerCase()
+        .replace(/[^a-z0-9 ]/g, "")
+        .replace(/\b(men|women)s\b/g, "$1")
+        .trim()
+        .split(/\s+/)
+        .every((word) =>
+          (
+            c.fit +
+            " " +
+            product.name +
+            "s " +
+            c.name +
+            (c.id === "grey" ? " gray" : "")
+          )
+            .toLowerCase()
+            .split(" ")
+            .some((w) => w.startsWith(word)),
+        ),
+    );
+  const social = business.instagram && (
+    <a href={business.instagram} target="_blank" rel="noopener noreferrer">
+      Instagram <ArrowUpRight size={16} className="inline" />
+    </a>
+  );
+  return (
+    <MotionConfig reducedMotion="user">
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+      <header>
+        <Link className="logo" href="/#home" aria-label="SO BEAU home">
+          <Image
+            src="/so-beau-symbol.png"
+            width={192}
+            height={160}
+            alt=""
+            unoptimized
+            loading="eager"
+          />
+          <Image
+            src="/so-beau-name.png"
+            width={600}
+            height={73}
+            alt="SO BEAU"
+            unoptimized
+            loading="eager"
+          />
+        </Link>
+        <nav>{links}</nav>
+        <div className="flex">
+          <button
+            className="icon"
+            aria-label="Search"
+            onClick={() => {
+              search("");
+              open("Search");
+            }}
+          >
+            <Search />
+          </button>
+          <button
+            className="icon relative"
+            aria-label={"Shopping bag, " + total(bag) + " items"}
+            onClick={() => open("Shopping bag")}
+          >
+            <ShoppingBag />
+            <motion.span
+              key={total(bag)}
+              initial={{ scale: 0.7 }}
+              animate={{ scale: 1 }}
+              className="count"
+            >
+              {total(bag)}
+            </motion.span>
+          </button>
+          <button
+            className="icon hamburger"
+            aria-label="Menu"
+            aria-haspopup="dialog"
+            aria-expanded={panel === "Menu"}
+            aria-controls="store-drawer"
+            onClick={() => open("Menu")}
+          >
+            <Menu />
+          </button>
+        </div>
+      </header>
+      <main
+        id="main"
+        tabIndex={-1}
+        className={collection ? "collectionPage" : undefined}
+      >
+        {!collection && (
+          <>
+            <Campaign />
+            <section id="collections" className="wrap">
+              <div className="collectionIntro">
+                <h2>
+                  Find Your <em>Fit</em>
+                </h2>
+                <p>Designed for every professional. Made for every day.</p>
+              </div>
+              <div className="categoryGrid">
+                {fits.map((f) => (
+                  <Link
+                    className="category"
+                    key={f}
+                    href={"/" + f.toLowerCase()}
+                    aria-label={"Explore " + f}
+                  >
+                    <div className="categoryFrame">
+                      <Image
+                        src={"/au/" + f + "-ice.webp"}
+                        width={885}
+                        height={887}
+                        unoptimized
+                        alt={f + "’s scrubs"}
+                      />
+                    </div>
+                    <span>
+                      {f}
+                      <small>
+                        Explore {f} <ArrowUpRight />
+                      </small>
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          </>
+        )}
+        {collection && (
+          <div className="collectionTitle">
+            <Link href="/#collections">
+              <ArrowRight size={16} className="rotate-180" /> Collections
+            </Link>
+            <h1>{collection}’s Scrubs</h1>
+          </div>
+        )}
+        {collection && (
+          <Shop
+            measure={() => open("How to measure")}
+            item={item}
+            set={set}
+            buy={buy}
+          />
+        )}
+        {!collection && (
+          <>
+            <section id="about">
+              <Image
+                src="/ice-atelier.webp"
+                alt="SO BEAU label and tonal stitching at the V-neck of a navy blue scrub"
+                width={1050}
+                height={1050}
+                unoptimized
+              />
+              <div className="story">
+                <h2>
+                  Beyond the <em>Uniform.</em>
+                </h2>
+                <p>
+                  A pen within reach. A neckline that sits clear of the throat.
+                  Room to move from one patient to the next. At SO BEAU, those
+                  small details shape the way we design every set.
+                </p>
+                {[
+                  [
+                    "Everyday Comfort",
+                    "Short sleeves leave your forearms free, and the open V-neck sits away from your throat.",
+                  ],
+                  [
+                    "Functional Design",
+                    "A chest pocket keeps a pen close at hand. Side pockets give you room for the small things you carry between rounds.",
+                  ],
+                  [
+                    "Timeless Style",
+                    "A matching top and trousers, tonal stitching and a clean neckline keep the focus on the person wearing them.",
+                  ],
+                ].map(([label, copy]) => (
+                  <details key={label}>
+                    <summary>
+                      {label}
+                      <ChevronDown />
+                    </summary>
+                    <p>{copy}</p>
+                  </details>
+                ))}
+              </div>
+            </section>
+            <section id="contact" className="wrap split">
+              <div>
+                <h2>
+                  Let's <em>Connect.</em>
+                </h2>
+                <p>
+                  Choosing a size, comparing colours or dressing a whole team?
+                  Tell us what you need.
+                </p>
+                <address className="grid gap-3 not-italic">
+                  {business.email && (
+                    <a href={"mailto:" + business.email}>{business.email}</a>
+                  )}
+                  {business.phone && (
+                    <a href={"tel:" + business.phone.replaceAll(" ", "")}>
+                      {business.phone}
+                    </a>
+                  )}
+                  {business.location}
+                  {social}
+                </address>
+                <div className="quickHelp">
+                  <details>
+                    <summary>
+                      What comes in a set?
+                      <ChevronDown />
+                    </summary>
+                    <p>
+                      Each set includes a V-neck top and matching trousers in
+                      your selected colour and size.
+                    </p>
+                  </details>
+                  <details>
+                    <summary>
+                      How do I choose my size?
+                      <ChevronDown />
+                    </summary>
+                    <p>
+                      Measure your chest, waist and hips before choosing a fit.{" "}
+                      <button
+                        type="button"
+                        className="underline"
+                        onClick={() => open("How to measure")}
+                      >
+                        View measuring tips
+                      </button>
+                    </p>
+                  </details>
+                  <details>
+                    <summary>
+                      Can I mix colours in one bag?
+                      <ChevronDown />
+                    </summary>
+                    <p>
+                      Yes. Add a set, select another colour, then add it to your
+                      bag. Each combination has its own quantity control.
+                    </p>
+                  </details>
+                </div>
+              </div>
+              <Details />
+            </section>
+          </>
+        )}
+      </main>
+      <footer>
+        <div>
+          <Link className="logo" href="/#home" aria-label="SO BEAU home">
+            <Image
+              src="/so-beau.png"
+              width={324}
+              height={282}
+              alt="SO BEAU"
+              unoptimized
+            />
+          </Link>
+          <p>Medical apparel for everyday care.</p>
+        </div>
+        <div>
+          <strong>Shop</strong>
+          <Link href="/#collections">Collections</Link>
+          {fits.map((f) => (
+            <Link key={f} href={"/" + f.toLowerCase()}>
+              Shop {f}
+            </Link>
+          ))}
+          <Link href="/#contact">Contact</Link>
+        </div>
+        <div>
+          <strong>Information</strong>
+          {Object.keys(policies).map((p) => (
+            <button key={p} onClick={() => open(p as Panel)}>
+              {p}
+            </button>
+          ))}
+          {social}
+        </div>
+        <small>
+          © {new Date().getFullYear()} SO BEAU
+          <button onClick={() => window.scrollTo({ top: 0 })}>
+            Back to top <ArrowUp size={16} />
+          </button>
+        </small>
+      </footer>
+      <dialog
+        ref={dialog}
+        id="store-drawer"
+        data-menu={panel === "Menu" ? true : undefined}
+        onTouchStart={(event) => {
+          const finger = event.touches[0];
+          swipe.current =
+            panel === "Menu" && event.touches.length === 1
+              ? { x: finger.clientX, y: finger.clientY }
+              : null;
+        }}
+        onTouchEnd={(event) => {
+          const start = swipe.current;
+          swipe.current = null;
+          if (!start || panel !== "Menu") return;
+          const finger = event.changedTouches[0];
+          const dx = finger.clientX - start.x;
+          if (dx > 65 && dx > 2 * Math.abs(finger.clientY - start.y))
+            open(null);
+        }}
+        onTouchCancel={() => {
+          swipe.current = null;
+        }}
+        aria-label={panel || undefined}
+        onCancel={() => open(null)}
+        onClick={(e) => {
+          if (
+            e.target === dialog.current &&
+            e.clientX < dialog.current!.getBoundingClientRect().left
+          )
+            open(null);
+        }}
+      >
+        <div className="drawerHeading">
+          {panel === "Menu" ? (
+            <Image
+              src="/so-beau-name.png"
+              alt="SO BEAU"
+              width={120}
+              height={15}
+              unoptimized
+            />
+          ) : (
+            <h2>{panel}</h2>
+          )}
+          <button
+            className="icon"
+            aria-label="Close"
+            onClick={() => open(null)}
+          >
+            <X />
+          </button>
+        </div>
+        {panel === "How to measure" && (
+          <div className="measure">
+            <p>
+              Stand comfortably in light clothing. Keep the tape level and snug
+              without pulling it tight.
+            </p>
+            <h3>Chest</h3>
+            <p>
+              Wrap the tape around the fullest part of your chest, just under
+              the arms.
+            </p>
+            <h3>Waist</h3>
+            <p>
+              Measure around your natural waist, where your torso bends to the
+              side.
+            </p>
+            <h3>Hips</h3>
+            <p>
+              With your feet together, measure around the widest part of your
+              hips and seat.
+            </p>
+            <button className="cta w-full mt-8" onClick={() => open(null)}>
+              Done
+            </button>
+          </div>
+        )}
+        {panel === "Menu" && (
+          <>
+            <nav aria-label="Mobile navigation">{links}</nav>
+            <div className="menuTools">
+              <button
+                onClick={() => {
+                  search("");
+                  open("Search");
+                }}
+              >
+                <Search size={19} />
+                Search
+              </button>
+              <button onClick={() => open("Shopping bag")}>
+                <ShoppingBag size={19} />
+                Shopping bag ({total(bag)})
+              </button>
+            </div>
+          </>
+        )}
+        {panel === "Search" && (
+          <>
+            <input
+              type="search"
+              aria-label="Search collection"
+              placeholder="Search by fit, scrub or colour"
+              value={query}
+              onChange={(e) => search(e.target.value)}
+            />
+            {results.map((c) => (
+              <Link
+                key={c.fit + c.id}
+                className="flex text-left items-center gap-4 line w-full"
+                href={"/" + c.fit.toLowerCase() + "?colour=" + c.id + "#shop"}
+                onClick={() => {
+                  open(null);
+                  if (collection === c.fit)
+                    set({ ...initial, fit: c.fit, colour: c.id });
+                }}
+              >
+                <Image
+                  width={56}
+                  height={90}
+                  unoptimized
+                  src={photo(c.fit, c.id)}
+                  alt=""
+                />
+                <span>
+                  {product.name}
+                  <br />
+                  {c.fit} · {c.name}
+                </span>
+              </Link>
+            ))}
+            {!results.length && <p>No matches. Try “navy” or “women”.</p>}
+          </>
+        )}
+        {panel === "Shopping bag" &&
+          (bag.length ? (
+            <>
+              <Summary
+                items={bag}
+                change={(i, n) =>
+                  save(
+                    bag
+                      .map((row) => (row === i ? { ...row, qty: n } : row))
+                      .filter((row) => row.qty),
+                  )
+                }
+              />
+              <button
+                className="cta w-full"
+                onClick={() => {
+                  setDirect(null);
+                  open("Checkout");
+                }}
+              >
+                Checkout <ArrowRight />
+              </button>
+              <button
+                className="w-full mt-2 underline"
+                onClick={() => open(null)}
+              >
+                Continue shopping
+              </button>
+            </>
+          ) : (
+            <>
+              <div className="empty">
+                <ShoppingBag size={38} />
+                <p>Your shopping bag is empty.</p>
+              </div>
+              <Link
+                className="cta"
+                href="/#collections"
+                onClick={() => open(null)}
+              >
+                Explore Collection
+              </Link>
+            </>
+          ))}
+        {panel === "Checkout" && (
+          <>
+            <h3>Order summary</h3>
+            <Summary items={direct ? [direct] : bag} />
+            <Details checkout />
+            {!direct && (
+              <button
+                className="underline"
+                onClick={() => open("Shopping bag")}
+              >
+                Back to bag
+              </button>
+            )}
+          </>
+        )}
+        {panel && panel in policies && (
+          <p>{policies[panel as keyof typeof policies]}</p>
+        )}
+      </dialog>
+    </MotionConfig>
+  );
+}
