@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useRef, useEffect, useState, type FormEvent } from "react";
 import { Check, ArrowRight } from "lucide-react";
 
 // Replace with the contact API and server-created payment session at launch.
@@ -10,11 +10,29 @@ async function submitPreview(checkout: boolean, _fields: FormData) {
 export function Details({ checkout = false }: { checkout?: boolean }) {
   const [status, setStatus] = useState("");
   const [review, setReview] = useState<FormData | null>(null);
+  const form = useRef<HTMLFormElement>(null);
+  const editing = useRef(false);
+  useEffect(() => {
+    if (review) form.current?.querySelector("h3")?.focus();
+    else if (editing.current) form.current?.querySelector("input")?.focus();
+  }, [review]);
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
-    if (Array.from(data.values()).some((v) => !String(v).trim()))
-      return setStatus("Please complete every field.");
+    for (const [field, value] of data) {
+      if (!String(value).trim()) {
+        const input = e.currentTarget.elements.namedItem(field);
+        if (
+          input instanceof HTMLInputElement ||
+          input instanceof HTMLTextAreaElement
+        ) {
+          input.focus();
+          input.setCustomValidity("Enter a value other than spaces.");
+          input.reportValidity();
+        }
+        return setStatus("Please complete the highlighted field.");
+      }
+    }
     try {
       setStatus(await submitPreview(checkout, data));
       setReview(data);
@@ -23,7 +41,20 @@ export function Details({ checkout = false }: { checkout?: boolean }) {
     }
   }
   return (
-    <form className="entry" onSubmit={submit} onChange={() => setStatus("")}>
+    <form
+      ref={form}
+      className="entry"
+      onSubmit={submit}
+      onChange={(event) => {
+        const input = event.target;
+        if (
+          input instanceof HTMLInputElement ||
+          input instanceof HTMLTextAreaElement
+        )
+          input.setCustomValidity("");
+        setStatus("");
+      }}
+    >
       <fieldset hidden={!!review}>
         <legend>{checkout ? "Shipping details" : "Your enquiry"}</legend>
         <label>
@@ -61,7 +92,7 @@ export function Details({ checkout = false }: { checkout?: boolean }) {
       </fieldset>
       {review && (
         <div className="review">
-          <h3>
+          <h3 tabIndex={-1}>
             <Check size={20} />
             {checkout ? "Review shipping details" : "Review your message"}
           </h3>
@@ -72,6 +103,7 @@ export function Details({ checkout = false }: { checkout?: boolean }) {
             type="button"
             className="underline mt-2"
             onClick={() => {
+              editing.current = true;
               setReview(null);
               setStatus("");
             }}

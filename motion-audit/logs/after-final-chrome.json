@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-26T16:30:40.591Z",
+  "os": "10.0.22631",
+  "browser": "159.0.8154.113",
+  "rows": [
+    {
+      "route": "/men?colour=black",
+      "viewport": "390x844",
+      "scenario": "Missing photo swatch fallback",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/men?colour=black",
+      "viewport": "390x844",
+      "scenario": "Search fallback",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/men?colour=black",
+      "viewport": "390x844",
+      "scenario": "Bag fallback and correct colour",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/men?colour=forest",
+      "viewport": "390x844",
+      "scenario": "Recover intact photo",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/men?colour=forest",
+      "viewport": "390x844",
+      "scenario": "Interrupt opening drawer",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/",
+      "viewport": "1366x768",
+      "scenario": "Pending navigation cue",
+      "pass": true,
+      "detail": "http://127.0.0.1:3077/",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/women",
+      "viewport": "1366x768",
+      "scenario": "Pending clears",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/women",
+      "viewport": "1366x768",
+      "scenario": "Tab reaches Done",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/women",
+      "viewport": "1366x768",
+      "scenario": "Reverse to close",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/women",
+      "viewport": "1366x768",
+      "scenario": "New search wins over cart",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/#collections",
+      "viewport": "1366x768",
+      "scenario": "Scroll tracker collections",
+      "pass": true,
+      "detail": "/#collections",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/#about",
+      "viewport": "1366x768",
+      "scenario": "Scroll tracker about",
+      "pass": true,
+      "detail": "/#about",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/#contact",
+      "viewport": "1366x768",
+      "scenario": "Scroll tracker contact",
+      "pass": true,
+      "detail": "/#contact",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/#home",
+      "viewport": "1366x768",
+      "scenario": "Scroll tracker home",
+      "pass": true,
+      "detail": "/#home",
+      "id": "",
+      "category": "functional"
+    }
+  ]
+}

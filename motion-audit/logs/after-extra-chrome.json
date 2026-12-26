@@ -1,0 +1,302 @@
+{
+  "date": "2026-12-26T16:27:58.398Z",
+  "os": "10.0.22631",
+  "browser": "159.0.8154.113",
+  "rows": [
+    {
+      "route": "/",
+      "viewport": "1366x768",
+      "scenario": "24 small scroll steps avoid repeated layout reads",
+      "pass": true,
+      "detail": [
+        0,
+        0
+      ],
+      "id": "",
+      "category": "performance"
+    },
+    {
+      "route": "/",
+      "viewport": "1366x768",
+      "scenario": "Filter updates on each keystroke",
+      "pass": true,
+      "detail": [
+        10,
+        [
+          72,
+          72,
+          72,
+          40,
+          40,
+          24,
+          24,
+          16,
+          16,
+          32,
+          32,
+          16,
+          16,
+          24,
+          24,
+          32,
+          32,
+          24,
+          24,
+          24,
+          24,
+          16,
+          16
+        ]
+      ],
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/women?colour=grey#shop",
+      "viewport": "1366x768",
+      "scenario": "Search deep link",
+      "pass": true,
+      "detail": "http://127.0.0.1:3077/au/Women-grey.webp",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/men?colour=grey",
+      "viewport": "1366x768",
+      "scenario": "Switch fit preserves variant",
+      "pass": true,
+      "detail": "http://127.0.0.1:3077/au/Men-grey.webp",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/women?colour=grey#shop",
+      "viewport": "1366x768",
+      "scenario": "Browser back to fit",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/men?colour=grey",
+      "viewport": "1366x768",
+      "scenario": "Forward to fit",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/men?colour=black",
+      "viewport": "1366x768",
+      "scenario": "Slow variant clearly pending",
+      "pass": true,
+      "detail": [
+        "Loading Black?",
+        false,
+        "url(\"http://127.0.0.1:3077/au/Men-grey.webp\")"
+      ],
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/men?colour=forest",
+      "viewport": "1366x768",
+      "scenario": "Late response does not overwrite new choice",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/men?colour=forest",
+      "viewport": "1366x768",
+      "scenario": "Corrupt local data fallback",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/men?colour=forest",
+      "viewport": "1366x768",
+      "scenario": "Reduced motion skips flight",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/men?colour=grey",
+      "viewport": "1366x768",
+      "scenario": "Distinct variants retained",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/men?colour=grey",
+      "viewport": "1366x768",
+      "scenario": "Remove one item",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/men?colour=grey",
+      "viewport": "1366x768",
+      "scenario": "Checkout return",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/#collections",
+      "viewport": "1366x768",
+      "scenario": "Hero collection anchor",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/#about",
+      "viewport": "1366x768",
+      "scenario": "Discover anchor",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/#about",
+      "viewport": "1366x768",
+      "scenario": "Keyboard accordion 0",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/#about",
+      "viewport": "1366x768",
+      "scenario": "Collapse 0",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/#about",
+      "viewport": "1366x768",
+      "scenario": "Keyboard accordion 1",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/#about",
+      "viewport": "1366x768",
+      "scenario": "Collapse 1",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/#about",
+      "viewport": "1366x768",
+      "scenario": "Keyboard accordion 2",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/#about",
+      "viewport": "1366x768",
+      "scenario": "Collapse 2",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/#about",
+      "viewport": "1366x768",
+      "scenario": "Keyboard accordion 3",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/#about",
+      "viewport": "1366x768",
+      "scenario": "Collapse 3",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/#about",
+      "viewport": "1366x768",
+      "scenario": "Keyboard accordion 4",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/#about",
+      "viewport": "1366x768",
+      "scenario": "Collapse 4",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/#about",
+      "viewport": "1366x768",
+      "scenario": "Keyboard accordion 5",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/#about",
+      "viewport": "1366x768",
+      "scenario": "Collapse 5",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/#about",
+      "viewport": "1366x768",
+      "scenario": "Back to top",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/#about",
+      "viewport": "640x400",
+      "scenario": "Narrow enlarged root font",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "./store-link";
 import Image from "next/image";
 import {
   ArrowRight,
@@ -25,7 +25,8 @@ import {
   type Fit,
   type Item,
 } from "./catalog";
-import { Shop, Summary } from "./shop";
+import { Shop, Summary, Thumbnail } from "./shop";
+import { Collections } from "./collections";
 import { Campaign } from "./campaign";
 import { Details } from "./forms";
 
@@ -63,8 +64,14 @@ export default function Store({
   });
   const [panel, open] = useState<Panel | null>(null);
   const [direct, setDirect] = useState<Item | null>(null);
-  const [query, search] = useState("");
+
   const [active, activate] = useState(collection ? "shop" : "home");
+  const bagButton = useRef<HTMLButtonElement>(null);
+  const [flight, setFlight] = useState<{
+    src: string;
+    from: DOMRect;
+    to: DOMRect;
+  } | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const swipe = useRef<{ x: number; y: number } | null>(null);
   useEffect(() => {
@@ -81,33 +88,76 @@ export default function Store({
     };
   }, [panel]);
   useEffect(() => {
-    if (
-      collection ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    )
-      return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const targets = document.querySelectorAll(
-      ".category, #about > div, #contact > div, #contact > form",
+      ".collectionIntro, .fitViewport, #about > *, #contact > div, #contact fieldset > *, footer, .addButton",
     );
-    const belowFold = Array.from(targets).filter(
-      (element) => element.getBoundingClientRect().top >= window.innerHeight,
-    );
-    return inView(belowFold, (element) => {
+    return inView(Array.from(targets), (element) => {
       element.classList.add("reveal");
     });
   }, [collection]);
   useEffect(() => {
     setBag(readBag());
+
+    if (collection) return;
+    const sections = Array.from(document.querySelectorAll("main section"));
+    let bounds: { id: string; top: number }[] = [];
+    let last = "";
     function track() {
-      const current = Array.from(document.querySelectorAll("main section"))
-        .filter((el) => el.getBoundingClientRect().top < innerHeight * 0.36)
-        .pop();
-      activate(current?.id || "home");
+      const line = scrollY + innerHeight * 0.36;
+      const id = bounds.find((section) => section.top <= line)?.id ?? "home";
+      if (id !== last) {
+        last = id;
+        activate(id);
+      }
     }
-    track();
-    window.addEventListener("scroll", track);
-    return () => window.removeEventListener("scroll", track);
-  }, []);
+    const measure = new ResizeObserver(() => {
+      bounds = sections
+        .map((el) => ({
+          id: el.id,
+          top: el.getBoundingClientRect().top + scrollY,
+        }))
+        .reverse();
+      track();
+    });
+    sections.forEach((el) => measure.observe(el));
+    window.addEventListener("scroll", track, { passive: true });
+    window.addEventListener("resize", track);
+    return () => {
+      measure.disconnect();
+      window.removeEventListener("scroll", track);
+      window.removeEventListener("resize", track);
+    };
+  }, [collection]);
+
+  // Save immediately. The flight is cosmetic and never controls navigation.
+  useEffect(() => {
+    if (!flight) return;
+    if (panel) {
+      setFlight(null);
+      return;
+    }
+    const cancel = () => setFlight(null);
+    const interrupt = (e: PointerEvent) => {
+      if (!(e.target as Element)?.closest(".addButton")) cancel();
+    };
+    const escape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") cancel();
+    };
+    const timer = window.setTimeout(() => {
+      setFlight(null);
+      open((current) => current ?? "Shopping bag");
+    }, 335);
+    window.addEventListener("keydown", escape);
+    window.addEventListener("popstate", cancel);
+    window.addEventListener("pointerdown", interrupt);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("keydown", escape);
+      window.removeEventListener("popstate", cancel);
+      window.removeEventListener("pointerdown", interrupt);
+    };
+  }, [flight, panel]);
   useEffect(() => {
     const el = dialog.current!;
     if (panel) {
@@ -119,25 +169,48 @@ export default function Store({
       )?.focus();
     } else el.close();
   }, [panel]);
+  function dismissPanel() {
+    const el = dialog.current;
+    if (!el?.open || el.hasAttribute("data-closing")) return;
+    el.setAttribute("data-closing", "");
+    // Keep the modal and its focus trap intact through the exit transition.
+    Promise.allSettled(el.getAnimations().map((a) => a.finished)).then(() => {
+      el.removeAttribute("data-closing");
+      open(null);
+    });
+  }
   function save(items: Item[]) {
     setBag(items);
     try {
       localStorage.setItem("so-beau", JSON.stringify(items));
     } catch {}
   }
-  function buy(now: boolean) {
+  function buy(now: boolean, button: HTMLButtonElement) {
+    if (flight) return;
     if (now) {
       setDirect(item);
       open("Checkout");
       return;
     }
+    button.focus({ preventScroll: true });
     const match = bag.find((i) => keyOf(i) === keyOf(item));
     save(
       match
         ? bag.map((i) => (i === match ? { ...i, qty: i.qty + item.qty } : i))
         : [...bag, item],
     );
-    open("Shopping bag");
+    if (
+      !bagButton.current ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      open("Shopping bag");
+      return;
+    }
+    setFlight({
+      src: photo(item.fit, item.colour),
+      from: button.getBoundingClientRect(),
+      to: bagButton.current.getBoundingClientRect(),
+    });
   }
   const links = ["Home", "Collections", ...fits, "About", "Contact"].map(
     (label) => {
@@ -177,29 +250,6 @@ export default function Store({
       );
     },
   );
-  const results = fits
-    .flatMap((fit) => product.colours.map((c) => ({ fit, ...c })))
-    .filter((c) =>
-      query
-        .toLowerCase()
-        .replace(/[^a-z0-9 ]/g, "")
-        .replace(/\b(men|women)s\b/g, "$1")
-        .trim()
-        .split(/\s+/)
-        .every((word) =>
-          (
-            c.fit +
-            " " +
-            product.name +
-            "s " +
-            c.name +
-            (c.id === "grey" ? " gray" : "")
-          )
-            .toLowerCase()
-            .split(" ")
-            .some((w) => w.startsWith(word)),
-        ),
-    );
   const social = business.instagram && (
     <a href={business.instagram} target="_blank" rel="noopener noreferrer">
       Instagram <ArrowUpRight size={16} className="inline" />
@@ -235,21 +285,24 @@ export default function Store({
             className="icon"
             aria-label="Search"
             onClick={() => {
-              search("");
               open("Search");
             }}
           >
             <Search />
           </button>
           <button
+            ref={bagButton}
             className="icon relative"
+            data-catching={flight ? true : undefined}
             aria-label={"Shopping bag, " + total(bag) + " items"}
             onClick={() => open("Shopping bag")}
           >
             <ShoppingBag />
+            {flight && <span className="bagBurst" aria-hidden="true" />}
             <motion.span
               key={total(bag)}
-              initial={{ scale: 0.7 }}
+              initial={{ scale: 0.82 }}
+              transition={{ type: "spring", stiffness: 460, damping: 20 }}
               animate={{ scale: 1 }}
               className="count"
             >
@@ -268,6 +321,32 @@ export default function Store({
           </button>
         </div>
       </header>
+      {flight && (
+        <motion.div
+          aria-hidden="true"
+          className="bagFlight"
+          style={{ backgroundImage: 'url("' + flight.src + '")' }}
+          initial={{
+            x: flight.from.left + flight.from.width / 2,
+            y: flight.from.top,
+            scale: 0.55,
+            opacity: 0,
+          }}
+          animate={{
+            x: flight.to.left + flight.to.width / 2,
+            y: flight.to.top + flight.to.height / 2,
+            scale: [0.4, 1.12, 0.92, 0.12, 0.12],
+            rotate: [-9, -7, 7, 0, 0],
+            opacity: [0, 1, 1, 0, 0],
+          }}
+          transition={{
+            duration: 0.32,
+            times: [0, 0.18, 0.57, 0.81, 1],
+            x: { duration: 0.27, ease: [0.55, 0, 0.8, 0.45] },
+            y: { duration: 0.27, ease: [0.18, 0.48, 0.42, 1] },
+          }}
+        />
+      )}
       <main
         id="main"
         tabIndex={-1}
@@ -276,40 +355,7 @@ export default function Store({
         {!collection && (
           <>
             <Campaign />
-            <section id="collections" className="wrap">
-              <div className="collectionIntro">
-                <h2>
-                  Find Your <em>Fit</em>
-                </h2>
-                <p>Designed for every professional. Made for every day.</p>
-              </div>
-              <div className="categoryGrid">
-                {fits.map((f) => (
-                  <Link
-                    className="category"
-                    key={f}
-                    href={"/" + f.toLowerCase()}
-                    aria-label={"Explore " + f}
-                  >
-                    <div className="categoryFrame">
-                      <Image
-                        src={"/au/" + f + "-ice.webp"}
-                        width={885}
-                        height={887}
-                        unoptimized
-                        alt={f + "’s scrubs"}
-                      />
-                    </div>
-                    <span>
-                      {f}
-                      <small>
-                        Explore {f} <ArrowUpRight />
-                      </small>
-                    </span>
-                  </Link>
-                ))}
-              </div>
-            </section>
+            <Collections />
           </>
         )}
         {collection && (
@@ -325,6 +371,7 @@ export default function Store({
             measure={() => open("How to measure")}
             item={item}
             set={set}
+            adding={!!flight}
             buy={buy}
           />
         )}
@@ -493,19 +540,22 @@ export default function Store({
           const finger = event.changedTouches[0];
           const dx = finger.clientX - start.x;
           if (dx > 65 && dx > 2 * Math.abs(finger.clientY - start.y))
-            open(null);
+            dismissPanel();
         }}
         onTouchCancel={() => {
           swipe.current = null;
         }}
         aria-label={panel || undefined}
-        onCancel={() => open(null)}
+        onCancel={(event) => {
+          event.preventDefault();
+          dismissPanel();
+        }}
         onClick={(e) => {
           if (
             e.target === dialog.current &&
             e.clientX < dialog.current!.getBoundingClientRect().left
           )
-            open(null);
+            dismissPanel();
         }}
       >
         <div className="drawerHeading">
@@ -520,11 +570,7 @@ export default function Store({
           ) : (
             <h2>{panel}</h2>
           )}
-          <button
-            className="icon"
-            aria-label="Close"
-            onClick={() => open(null)}
-          >
+          <button className="icon" aria-label="Close" onClick={dismissPanel}>
             <X />
           </button>
         </div>
@@ -549,7 +595,7 @@ export default function Store({
               With your feet together, measure around the widest part of your
               hips and seat.
             </p>
-            <button className="cta w-full mt-8" onClick={() => open(null)}>
+            <button className="cta w-full mt-8" onClick={dismissPanel}>
               Done
             </button>
           </div>
@@ -560,7 +606,6 @@ export default function Store({
             <div className="menuTools">
               <button
                 onClick={() => {
-                  search("");
                   open("Search");
                 }}
               >
@@ -575,54 +620,31 @@ export default function Store({
           </>
         )}
         {panel === "Search" && (
-          <>
-            <input
-              type="search"
-              aria-label="Search collection"
-              placeholder="Search by fit, scrub or colour"
-              value={query}
-              onChange={(e) => search(e.target.value)}
-            />
-            {results.map((c) => (
-              <Link
-                key={c.fit + c.id}
-                className="flex text-left items-center gap-4 line w-full"
-                href={"/" + c.fit.toLowerCase() + "?colour=" + c.id + "#shop"}
-                onClick={() => {
-                  open(null);
-                  if (collection === c.fit)
-                    set({ ...initial, fit: c.fit, colour: c.id });
-                }}
-              >
-                <Image
-                  width={56}
-                  height={90}
-                  unoptimized
-                  src={photo(c.fit, c.id)}
-                  alt=""
-                />
-                <span>
-                  {product.name}
-                  <br />
-                  {c.fit} · {c.name}
-                </span>
-              </Link>
-            ))}
-            {!results.length && <p>No matches. Try “navy” or “women”.</p>}
-          </>
-        )}
+          <SearchPanel
+            onChoose={(fit, id) => {
+              open(null);
+              if (collection === fit) set({ ...initial, fit, colour: id });
+            }}
+          />
+        )}{" "}
         {panel === "Shopping bag" &&
           (bag.length ? (
             <>
               <Summary
                 items={bag}
-                change={(i, n) =>
+                change={(i, n) => {
+                  if (!n)
+                    dialog.current
+                      ?.querySelector<HTMLButtonElement>(
+                        ".drawerHeading button",
+                      )
+                      ?.focus({ preventScroll: true });
                   save(
                     bag
                       .map((row) => (row === i ? { ...row, qty: n } : row))
                       .filter((row) => row.qty),
-                  )
-                }
+                  );
+                }}
               />
               <button
                 className="cta w-full"
@@ -633,10 +655,7 @@ export default function Store({
               >
                 Checkout <ArrowRight />
               </button>
-              <button
-                className="w-full mt-2 underline"
-                onClick={() => open(null)}
-              >
+              <button className="w-full mt-2 underline" onClick={dismissPanel}>
                 Continue shopping
               </button>
             </>
@@ -646,11 +665,7 @@ export default function Store({
                 <ShoppingBag size={38} />
                 <p>Your shopping bag is empty.</p>
               </div>
-              <Link
-                className="cta"
-                href="/#collections"
-                onClick={() => open(null)}
-              >
+              <Link className="cta" href="/#collections" onClick={dismissPanel}>
                 Explore Collection
               </Link>
             </>
@@ -675,5 +690,66 @@ export default function Store({
         )}
       </dialog>
     </MotionConfig>
+  );
+}
+
+function SearchPanel({
+  onChoose,
+}: {
+  onChoose: (fit: Fit, id: string) => void;
+}) {
+  const [query, search] = useState("");
+  const results = fits
+    .flatMap((fit) => product.colours.map((c) => ({ fit, ...c })))
+    .filter((c) =>
+      query
+        .toLowerCase()
+        .replace(/[^a-z0-9 ]/g, "")
+        .replace(/\b(men|women)s\b/g, "$1")
+        .trim()
+        .split(/\s+/)
+        .every((word) =>
+          (
+            c.fit +
+            " " +
+            product.name +
+            "s " +
+            c.name +
+            (c.id === "grey" ? " gray" : "")
+          )
+            .toLowerCase()
+            .split(" ")
+            .some((w) => w.startsWith(word)),
+        ),
+    );
+  return (
+    <>
+      <input
+        type="search"
+        aria-label="Search collection"
+        placeholder="Search by fit, scrub or colour"
+        value={query}
+        onChange={(e) => search(e.target.value)}
+      />
+      <span className="sr-only" role="status">
+        {results.length} {results.length === 1 ? "match" : "matches"}
+      </span>
+      {results.map((c) => (
+        <Link
+          key={c.fit + c.id}
+          className="flex text-left items-center gap-4 line w-full"
+          href={"/" + c.fit.toLowerCase() + "?colour=" + c.id + "#shop"}
+          onClick={() => onChoose(c.fit, c.id)}
+        >
+          <Thumbnail fit={c.fit} colour={c.id} width={56} height={90} />
+          <span>
+            {product.name}
+            <br />
+            {c.fit} · {c.name}
+          </span>
+        </Link>
+      ))}
+      {!results.length && <p>No matches. Try “navy” or “women”.</p>}
+    </>
   );
 }

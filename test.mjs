@@ -53,7 +53,14 @@ try {
   }
   await page.emulateMedia({ reducedMotion: "no-preference" });
   for (const path of ["men", "women"]) {
-    await click(".category[href='/" + path + "']");
+    await page.locator("#collections").scrollIntoViewIfNeeded();
+    if (
+      !(await page
+        .locator(".fitSlide[data-leading=true] .category[href='/" + path + "']")
+        .count())
+    )
+      await button("Next collection");
+    await click(".fitSlide[data-leading=true] .category[href='/" + path + "']");
     await page.waitForURL("**/" + path);
     assert.equal(
       await page.locator("h1").innerText(),

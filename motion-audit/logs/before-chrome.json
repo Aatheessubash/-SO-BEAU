@@ -1,0 +1,2391 @@
+{
+  "date": "2026-12-26T16:21:55.599Z",
+  "os": "10.0.22631",
+  "browser": "159.0.8154.113",
+  "rows": [
+    {
+      "route": "/",
+      "viewport": "390x844",
+      "scenario": "layout shifts <=0.1",
+      "pass": true,
+      "detail": {
+        "cls": 0,
+        "lcp": 708,
+        "long": [
+          107
+        ],
+        "events": [],
+        "shifts": [],
+        "ttfb": 10.900000000023283,
+        "fcp": 708,
+        "load": 457.5999999999767,
+        "requests": 22,
+        "bytes": 816375,
+        "dom": 222,
+        "heap": 5931541,
+        "overflow": 0,
+        "title": "Designed for Care.\nCrafted for Confidence.",
+        "smallLinks": [],
+        "imgs": 0
+      },
+      "id": "",
+      "category": "performance"
+    },
+    {
+      "route": "/",
+      "viewport": "390x844",
+      "scenario": "No horizontal overflow",
+      "pass": true,
+      "detail": 0,
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/",
+      "viewport": "390x844",
+      "scenario": "Heading present",
+      "pass": true,
+      "detail": "Designed for Care.\nCrafted for Confidence.",
+      "id": "",
+      "category": "accessibility"
+    },
+    {
+      "route": "/",
+      "viewport": "390x844",
+      "scenario": "No broken completed photos",
+      "pass": true,
+      "detail": 0,
+      "id": "",
+      "category": "visual"
+    },
+    {
+      "route": "/",
+      "viewport": "390x844",
+      "scenario": "Navigation link heights >=24px",
+      "pass": true,
+      "detail": [],
+      "id": "",
+      "category": "layout"
+    },
+    {
+      "route": "/men",
+      "viewport": "390x844",
+      "scenario": "layout shifts <=0.1",
+      "pass": true,
+      "detail": {
+        "cls": 0,
+        "lcp": 1428,
+        "long": [
+          146
+        ],
+        "events": [],
+        "shifts": [],
+        "ttfb": 235,
+        "fcp": 372,
+        "load": 536.4000000000233,
+        "requests": 22,
+        "bytes": 636519,
+        "dom": 190,
+        "heap": 5383054,
+        "overflow": 0,
+        "title": "Men’s Scrubs",
+        "smallLinks": [],
+        "imgs": 0
+      },
+      "id": "",
+      "category": "performance"
+    },
+    {
+      "route": "/men",
+      "viewport": "390x844",
+      "scenario": "No horizontal overflow",
+      "pass": true,
+      "detail": 0,
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/men",
+      "viewport": "390x844",
+      "scenario": "Heading present",
+      "pass": true,
+      "detail": "Men’s Scrubs",
+      "id": "",
+      "category": "accessibility"
+    },
+    {
+      "route": "/men",
+      "viewport": "390x844",
+      "scenario": "No broken completed photos",
+      "pass": true,
+      "detail": 0,
+      "id": "",
+      "category": "visual"
+    },
+    {
+      "route": "/men",
+      "viewport": "390x844",
+      "scenario": "Navigation link heights >=24px",
+      "pass": true,
+      "detail": [],
+      "id": "",
+      "category": "layout"
+    },
+    {
+      "route": "/women",
+      "viewport": "390x844",
+      "scenario": "layout shifts <=0.1",
+      "pass": true,
+      "detail": {
+        "cls": 0,
+        "lcp": 284,
+        "long": [],
+        "events": [],
+        "shifts": [],
+        "ttfb": 18.199999999953434,
+        "fcp": 116,
+        "load": 157.29999999993015,
+        "requests": 22,
+        "bytes": 581112,
+        "dom": 190,
+        "heap": 5370440,
+        "overflow": 0,
+        "title": "Women’s Scrubs",
+        "smallLinks": [],
+        "imgs": 0
+      },
+      "id": "",
+      "category": "performance"
+    },
+    {
+      "route": "/women",
+      "viewport": "390x844",
+      "scenario": "No horizontal overflow",
+      "pass": true,
+      "detail": 0,
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/women",
+      "viewport": "390x844",
+      "scenario": "Heading present",
+      "pass": true,
+      "detail": "Women’s Scrubs",
+      "id": "",
+      "category": "accessibility"
+    },
+    {
+      "route": "/women",
+      "viewport": "390x844",
+      "scenario": "No broken completed photos",
+      "pass": true,
+      "detail": 0,
+      "id": "",
+      "category": "visual"
+    },
+    {
+      "route": "/women",
+      "viewport": "390x844",
+      "scenario": "Navigation link heights >=24px",
+      "pass": true,
+      "detail": [],
+      "id": "",
+      "category": "layout"
+    },
+    {
+      "route": "/unknown-fit",
+      "viewport": "390x844",
+      "scenario": "layout shifts <=0.1",
+      "pass": true,
+      "detail": {
+        "cls": 0,
+        "lcp": 204,
+        "long": [
+          52
+        ],
+        "events": [],
+        "shifts": [],
+        "ttfb": 29.29999999993015,
+        "fcp": 204,
+        "load": 205.79999999993015,
+        "requests": 9,
+        "bytes": 178777,
+        "dom": 39,
+        "heap": 4285590,
+        "overflow": 0,
+        "title": "404",
+        "smallLinks": [],
+        "imgs": 0
+      },
+      "id": "",
+      "category": "performance"
+    },
+    {
+      "route": "/unknown-fit",
+      "viewport": "390x844",
+      "scenario": "No horizontal overflow",
+      "pass": true,
+      "detail": 0,
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/unknown-fit",
+      "viewport": "390x844",
+      "scenario": "Heading present",
+      "pass": true,
+      "detail": "404",
+      "id": "",
+      "category": "accessibility"
+    },
+    {
+      "route": "/unknown-fit",
+      "viewport": "390x844",
+      "scenario": "No broken completed photos",
+      "pass": true,
+      "detail": 0,
+      "id": "",
+      "category": "visual"
+    },
+    {
+      "route": "/unknown-fit",
+      "viewport": "390x844",
+      "scenario": "Navigation link heights >=24px",
+      "pass": true,
+      "detail": [],
+      "id": "",
+      "category": "layout"
+    },
+    {
+      "route": "/",
+      "viewport": "1366x768",
+      "scenario": "layout shifts <=0.1",
+      "pass": true,
+      "detail": {
+        "cls": 0.08270326156426876,
+        "lcp": 144,
+        "long": [],
+        "events": [],
+        "shifts": [
+          [
+            "heroCopy"
+          ]
+        ],
+        "ttfb": 6.5,
+        "fcp": 144,
+        "load": 177.79999999993015,
+        "requests": 24,
+        "bytes": 818139,
+        "dom": 206,
+        "heap": 5686791,
+        "overflow": 0,
+        "title": "Designed for Care.\nCrafted for Confidence.",
+        "smallLinks": [
+          [
+            "Home",
+            22
+          ],
+          [
+            "Collections",
+            22
+          ],
+          [
+            "Men",
+            22
+          ],
+          [
+            "Women",
+            22
+          ],
+          [
+            "About",
+            22
+          ],
+          [
+            "Contact",
+            22
+          ]
+        ],
+        "imgs": 0
+      },
+      "id": "",
+      "category": "performance"
+    },
+    {
+      "route": "/",
+      "viewport": "1366x768",
+      "scenario": "No horizontal overflow",
+      "pass": true,
+      "detail": 0,
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/",
+      "viewport": "1366x768",
+      "scenario": "Heading present",
+      "pass": true,
+      "detail": "Designed for Care.\nCrafted for Confidence.",
+      "id": "",
+      "category": "accessibility"
+    },
+    {
+      "route": "/",
+      "viewport": "1366x768",
+      "scenario": "No broken completed photos",
+      "pass": true,
+      "detail": 0,
+      "id": "",
+      "category": "visual"
+    },
+    {
+      "route": "/",
+      "viewport": "1366x768",
+      "scenario": "Navigation link heights >=24px",
+      "pass": false,
+      "detail": [
+        [
+          "Home",
+          22
+        ],
+        [
+          "Collections",
+          22
+        ],
+        [
+          "Men",
+          22
+        ],
+        [
+          "Women",
+          22
+        ],
+        [
+          "About",
+          22
+        ],
+        [
+          "Contact",
+          22
+        ]
+      ],
+      "id": "UI-007",
+      "category": "layout"
+    },
+    {
+      "route": "/men",
+      "viewport": "1366x768",
+      "scenario": "layout shifts <=0.1",
+      "pass": true,
+      "detail": {
+        "cls": 0,
+        "lcp": 320,
+        "long": [],
+        "events": [],
+        "shifts": [],
+        "ttfb": 19.20000000006985,
+        "fcp": 136,
+        "load": 173.40000000002328,
+        "requests": 23,
+        "bytes": 637785,
+        "dom": 190,
+        "heap": 5444505,
+        "overflow": 0,
+        "title": "Men’s Scrubs",
+        "smallLinks": [
+          [
+            "Home",
+            22
+          ],
+          [
+            "Collections",
+            22
+          ],
+          [
+            "Men",
+            22
+          ],
+          [
+            "Women",
+            22
+          ],
+          [
+            "About",
+            22
+          ],
+          [
+            "Contact",
+            22
+          ]
+        ],
+        "imgs": 0
+      },
+      "id": "",
+      "category": "performance"
+    },
+    {
+      "route": "/men",
+      "viewport": "1366x768",
+      "scenario": "No horizontal overflow",
+      "pass": true,
+      "detail": 0,
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/men",
+      "viewport": "1366x768",
+      "scenario": "Heading present",
+      "pass": true,
+      "detail": "Men’s Scrubs",
+      "id": "",
+      "category": "accessibility"
+    },
+    {
+      "route": "/men",
+      "viewport": "1366x768",
+      "scenario": "No broken completed photos",
+      "pass": true,
+      "detail": 0,
+      "id": "",
+      "category": "visual"
+    },
+    {
+      "route": "/men",
+      "viewport": "1366x768",
+      "scenario": "Navigation link heights >=24px",
+      "pass": false,
+      "detail": [
+        [
+          "Home",
+          22
+        ],
+        [
+          "Collections",
+          22
+        ],
+        [
+          "Men",
+          22
+        ],
+        [
+          "Women",
+          22
+        ],
+        [
+          "About",
+          22
+        ],
+        [
+          "Contact",
+          22
+        ]
+      ],
+      "id": "UI-007",
+      "category": "layout"
+    },
+    {
+      "route": "/women",
+      "viewport": "1366x768",
+      "scenario": "layout shifts <=0.1",
+      "pass": true,
+      "detail": {
+        "cls": 0,
+        "lcp": 264,
+        "long": [],
+        "events": [],
+        "shifts": [],
+        "ttfb": 10,
+        "fcp": 112,
+        "load": 137.80000000004657,
+        "requests": 23,
+        "bytes": 582375,
+        "dom": 190,
+        "heap": 5447223,
+        "overflow": 0,
+        "title": "Women’s Scrubs",
+        "smallLinks": [
+          [
+            "Home",
+            22
+          ],
+          [
+            "Collections",
+            22
+          ],
+          [
+            "Men",
+            22
+          ],
+          [
+            "Women",
+            22
+          ],
+          [
+            "About",
+            22
+          ],
+          [
+            "Contact",
+            22
+          ]
+        ],
+        "imgs": 0
+      },
+      "id": "",
+      "category": "performance"
+    },
+    {
+      "route": "/women",
+      "viewport": "1366x768",
+      "scenario": "No horizontal overflow",
+      "pass": true,
+      "detail": 0,
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/women",
+      "viewport": "1366x768",
+      "scenario": "Heading present",
+      "pass": true,
+      "detail": "Women’s Scrubs",
+      "id": "",
+      "category": "accessibility"
+    },
+    {
+      "route": "/women",
+      "viewport": "1366x768",
+      "scenario": "No broken completed photos",
+      "pass": true,
+      "detail": 0,
+      "id": "",
+      "category": "visual"
+    },
+    {
+      "route": "/women",
+      "viewport": "1366x768",
+      "scenario": "Navigation link heights >=24px",
+      "pass": false,
+      "detail": [
+        [
+          "Home",
+          22
+        ],
+        [
+          "Collections",
+          22
+        ],
+        [
+          "Men",
+          22
+        ],
+        [
+          "Women",
+          22
+        ],
+        [
+          "About",
+          22
+        ],
+        [
+          "Contact",
+          22
+        ]
+      ],
+      "id": "UI-007",
+      "category": "layout"
+    },
+    {
+      "route": "/unknown-fit",
+      "viewport": "1366x768",
+      "scenario": "layout shifts <=0.1",
+      "pass": true,
+      "detail": {
+        "cls": 0.00012055546444827857,
+        "lcp": 128,
+        "long": [],
+        "events": [],
+        "shifts": [
+          [
+            ""
+          ]
+        ],
+        "ttfb": 11.099999999976717,
+        "fcp": 128,
+        "load": 120.5,
+        "requests": 9,
+        "bytes": 178777,
+        "dom": 39,
+        "heap": 4257234,
+        "overflow": 0,
+        "title": "404",
+        "smallLinks": [],
+        "imgs": 0
+      },
+      "id": "",
+      "category": "performance"
+    },
+    {
+      "route": "/unknown-fit",
+      "viewport": "1366x768",
+      "scenario": "No horizontal overflow",
+      "pass": true,
+      "detail": 0,
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/unknown-fit",
+      "viewport": "1366x768",
+      "scenario": "Heading present",
+      "pass": true,
+      "detail": "404",
+      "id": "",
+      "category": "accessibility"
+    },
+    {
+      "route": "/unknown-fit",
+      "viewport": "1366x768",
+      "scenario": "No broken completed photos",
+      "pass": true,
+      "detail": 0,
+      "id": "",
+      "category": "visual"
+    },
+    {
+      "route": "/unknown-fit",
+      "viewport": "1366x768",
+      "scenario": "Navigation link heights >=24px",
+      "pass": true,
+      "detail": [],
+      "id": "",
+      "category": "layout"
+    },
+    {
+      "route": "/",
+      "viewport": "768x1024",
+      "scenario": "layout shifts <=0.1",
+      "pass": true,
+      "detail": {
+        "cls": 0.047181129339151084,
+        "lcp": 120,
+        "long": [],
+        "events": [],
+        "shifts": [
+          [
+            "heroCopy",
+            null,
+            "",
+            "",
+            ""
+          ]
+        ],
+        "ttfb": 6.399999999906868,
+        "fcp": 120,
+        "load": 145.89999999990687,
+        "requests": 24,
+        "bytes": 818139,
+        "dom": 206,
+        "heap": 5619154,
+        "overflow": 0,
+        "title": "Designed for Care.\nCrafted for Confidence.",
+        "smallLinks": [],
+        "imgs": 0
+      },
+      "id": "",
+      "category": "performance"
+    },
+    {
+      "route": "/",
+      "viewport": "768x1024",
+      "scenario": "No horizontal overflow",
+      "pass": true,
+      "detail": 0,
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/",
+      "viewport": "768x1024",
+      "scenario": "Heading present",
+      "pass": true,
+      "detail": "Designed for Care.\nCrafted for Confidence.",
+      "id": "",
+      "category": "accessibility"
+    },
+    {
+      "route": "/",
+      "viewport": "768x1024",
+      "scenario": "No broken completed photos",
+      "pass": true,
+      "detail": 0,
+      "id": "",
+      "category": "visual"
+    },
+    {
+      "route": "/",
+      "viewport": "768x1024",
+      "scenario": "Navigation link heights >=24px",
+      "pass": true,
+      "detail": [],
+      "id": "",
+      "category": "layout"
+    },
+    {
+      "route": "/men",
+      "viewport": "768x1024",
+      "scenario": "layout shifts <=0.1",
+      "pass": true,
+      "detail": {
+        "cls": 0,
+        "lcp": 288,
+        "long": [],
+        "events": [],
+        "shifts": [],
+        "ttfb": 16.300000000046566,
+        "fcp": 120,
+        "load": 167.40000000002328,
+        "requests": 24,
+        "bytes": 639063,
+        "dom": 190,
+        "heap": 5524476,
+        "overflow": 0,
+        "title": "Men’s Scrubs",
+        "smallLinks": [],
+        "imgs": 0
+      },
+      "id": "",
+      "category": "performance"
+    },
+    {
+      "route": "/men",
+      "viewport": "768x1024",
+      "scenario": "No horizontal overflow",
+      "pass": true,
+      "detail": 0,
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/men",
+      "viewport": "768x1024",
+      "scenario": "Heading present",
+      "pass": true,
+      "detail": "Men’s Scrubs",
+      "id": "",
+      "category": "accessibility"
+    },
+    {
+      "route": "/men",
+      "viewport": "768x1024",
+      "scenario": "No broken completed photos",
+      "pass": true,
+      "detail": 0,
+      "id": "",
+      "category": "visual"
+    },
+    {
+      "route": "/men",
+      "viewport": "768x1024",
+      "scenario": "Navigation link heights >=24px",
+      "pass": true,
+      "detail": [],
+      "id": "",
+      "category": "layout"
+    },
+    {
+      "route": "/women",
+      "viewport": "768x1024",
+      "scenario": "layout shifts <=0.1",
+      "pass": true,
+      "detail": {
+        "cls": 0,
+        "lcp": 352,
+        "long": [
+          56
+        ],
+        "events": [],
+        "shifts": [],
+        "ttfb": 10.70000000006985,
+        "fcp": 132,
+        "load": 175.09999999997672,
+        "requests": 24,
+        "bytes": 583649,
+        "dom": 190,
+        "heap": 5517998,
+        "overflow": 0,
+        "title": "Women’s Scrubs",
+        "smallLinks": [],
+        "imgs": 0
+      },
+      "id": "",
+      "category": "performance"
+    },
+    {
+      "route": "/women",
+      "viewport": "768x1024",
+      "scenario": "No horizontal overflow",
+      "pass": true,
+      "detail": 0,
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/women",
+      "viewport": "768x1024",
+      "scenario": "Heading present",
+      "pass": true,
+      "detail": "Women’s Scrubs",
+      "id": "",
+      "category": "accessibility"
+    },
+    {
+      "route": "/women",
+      "viewport": "768x1024",
+      "scenario": "No broken completed photos",
+      "pass": true,
+      "detail": 0,
+      "id": "",
+      "category": "visual"
+    },
+    {
+      "route": "/women",
+      "viewport": "768x1024",
+      "scenario": "Navigation link heights >=24px",
+      "pass": true,
+      "detail": [],
+      "id": "",
+      "category": "layout"
+    },
+    {
+      "route": "/unknown-fit",
+      "viewport": "768x1024",
+      "scenario": "layout shifts <=0.1",
+      "pass": true,
+      "detail": {
+        "cls": 0.00021453017446522912,
+        "lcp": 132,
+        "long": [],
+        "events": [],
+        "shifts": [
+          [
+            ""
+          ]
+        ],
+        "ttfb": 9.699999999953434,
+        "fcp": 132,
+        "load": 116.69999999995343,
+        "requests": 9,
+        "bytes": 178777,
+        "dom": 39,
+        "heap": 4279438,
+        "overflow": 0,
+        "title": "404",
+        "smallLinks": [],
+        "imgs": 0
+      },
+      "id": "",
+      "category": "performance"
+    },
+    {
+      "route": "/unknown-fit",
+      "viewport": "768x1024",
+      "scenario": "No horizontal overflow",
+      "pass": true,
+      "detail": 0,
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/unknown-fit",
+      "viewport": "768x1024",
+      "scenario": "Heading present",
+      "pass": true,
+      "detail": "404",
+      "id": "",
+      "category": "accessibility"
+    },
+    {
+      "route": "/unknown-fit",
+      "viewport": "768x1024",
+      "scenario": "No broken completed photos",
+      "pass": true,
+      "detail": 0,
+      "id": "",
+      "category": "visual"
+    },
+    {
+      "route": "/unknown-fit",
+      "viewport": "768x1024",
+      "scenario": "Navigation link heights >=24px",
+      "pass": true,
+      "detail": [],
+      "id": "",
+      "category": "layout"
+    },
+    {
+      "route": "/",
+      "viewport": "1920x1080",
+      "scenario": "layout shifts <=0.1",
+      "pass": true,
+      "detail": {
+        "cls": 0.080391308034889,
+        "lcp": 156,
+        "long": [],
+        "events": [],
+        "shifts": [
+          [
+            null,
+            null,
+            null
+          ],
+          [
+            "heroCopy",
+            null
+          ]
+        ],
+        "ttfb": 4.099999999976717,
+        "fcp": 156,
+        "load": 187.09999999997672,
+        "requests": 24,
+        "bytes": 818138,
+        "dom": 206,
+        "heap": 5684126,
+        "overflow": 0,
+        "title": "Designed for Care.\nCrafted for Confidence.",
+        "smallLinks": [
+          [
+            "Home",
+            22
+          ],
+          [
+            "Collections",
+            22
+          ],
+          [
+            "Men",
+            22
+          ],
+          [
+            "Women",
+            22
+          ],
+          [
+            "About",
+            22
+          ],
+          [
+            "Contact",
+            22
+          ]
+        ],
+        "imgs": 0
+      },
+      "id": "",
+      "category": "performance"
+    },
+    {
+      "route": "/",
+      "viewport": "1920x1080",
+      "scenario": "No horizontal overflow",
+      "pass": true,
+      "detail": 0,
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/",
+      "viewport": "1920x1080",
+      "scenario": "Heading present",
+      "pass": true,
+      "detail": "Designed for Care.\nCrafted for Confidence.",
+      "id": "",
+      "category": "accessibility"
+    },
+    {
+      "route": "/",
+      "viewport": "1920x1080",
+      "scenario": "No broken completed photos",
+      "pass": true,
+      "detail": 0,
+      "id": "",
+      "category": "visual"
+    },
+    {
+      "route": "/",
+      "viewport": "1920x1080",
+      "scenario": "Navigation link heights >=24px",
+      "pass": false,
+      "detail": [
+        [
+          "Home",
+          22
+        ],
+        [
+          "Collections",
+          22
+        ],
+        [
+          "Men",
+          22
+        ],
+        [
+          "Women",
+          22
+        ],
+        [
+          "About",
+          22
+        ],
+        [
+          "Contact",
+          22
+        ]
+      ],
+      "id": "UI-007",
+      "category": "layout"
+    },
+    {
+      "route": "/men",
+      "viewport": "1920x1080",
+      "scenario": "layout shifts <=0.1",
+      "pass": true,
+      "detail": {
+        "cls": 0,
+        "lcp": 268,
+        "long": [],
+        "events": [],
+        "shifts": [],
+        "ttfb": 11.199999999953434,
+        "fcp": 100,
+        "load": 136.40000000002328,
+        "requests": 24,
+        "bytes": 639065,
+        "dom": 190,
+        "heap": 5531315,
+        "overflow": 0,
+        "title": "Men’s Scrubs",
+        "smallLinks": [
+          [
+            "Home",
+            22
+          ],
+          [
+            "Collections",
+            22
+          ],
+          [
+            "Men",
+            22
+          ],
+          [
+            "Women",
+            22
+          ],
+          [
+            "About",
+            22
+          ],
+          [
+            "Contact",
+            22
+          ]
+        ],
+        "imgs": 0
+      },
+      "id": "",
+      "category": "performance"
+    },
+    {
+      "route": "/men",
+      "viewport": "1920x1080",
+      "scenario": "No horizontal overflow",
+      "pass": true,
+      "detail": 0,
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/men",
+      "viewport": "1920x1080",
+      "scenario": "Heading present",
+      "pass": true,
+      "detail": "Men’s Scrubs",
+      "id": "",
+      "category": "accessibility"
+    },
+    {
+      "route": "/men",
+      "viewport": "1920x1080",
+      "scenario": "No broken completed photos",
+      "pass": true,
+      "detail": 0,
+      "id": "",
+      "category": "visual"
+    },
+    {
+      "route": "/men",
+      "viewport": "1920x1080",
+      "scenario": "Navigation link heights >=24px",
+      "pass": false,
+      "detail": [
+        [
+          "Home",
+          22
+        ],
+        [
+          "Collections",
+          22
+        ],
+        [
+          "Men",
+          22
+        ],
+        [
+          "Women",
+          22
+        ],
+        [
+          "About",
+          22
+        ],
+        [
+          "Contact",
+          22
+        ]
+      ],
+      "id": "UI-007",
+      "category": "layout"
+    },
+    {
+      "route": "/women",
+      "viewport": "1920x1080",
+      "scenario": "layout shifts <=0.1",
+      "pass": true,
+      "detail": {
+        "cls": 0,
+        "lcp": 304,
+        "long": [],
+        "events": [],
+        "shifts": [],
+        "ttfb": 13.5,
+        "fcp": 120,
+        "load": 174.69999999995343,
+        "requests": 24,
+        "bytes": 583649,
+        "dom": 190,
+        "heap": 5551027,
+        "overflow": 0,
+        "title": "Women’s Scrubs",
+        "smallLinks": [
+          [
+            "Home",
+            22
+          ],
+          [
+            "Collections",
+            22
+          ],
+          [
+            "Men",
+            22
+          ],
+          [
+            "Women",
+            22
+          ],
+          [
+            "About",
+            22
+          ],
+          [
+            "Contact",
+            22
+          ]
+        ],
+        "imgs": 0
+      },
+      "id": "",
+      "category": "performance"
+    },
+    {
+      "route": "/women",
+      "viewport": "1920x1080",
+      "scenario": "No horizontal overflow",
+      "pass": true,
+      "detail": 0,
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/women",
+      "viewport": "1920x1080",
+      "scenario": "Heading present",
+      "pass": true,
+      "detail": "Women’s Scrubs",
+      "id": "",
+      "category": "accessibility"
+    },
+    {
+      "route": "/women",
+      "viewport": "1920x1080",
+      "scenario": "No broken completed photos",
+      "pass": true,
+      "detail": 0,
+      "id": "",
+      "category": "visual"
+    },
+    {
+      "route": "/women",
+      "viewport": "1920x1080",
+      "scenario": "Navigation link heights >=24px",
+      "pass": false,
+      "detail": [
+        [
+          "Home",
+          22
+        ],
+        [
+          "Collections",
+          22
+        ],
+        [
+          "Men",
+          22
+        ],
+        [
+          "Women",
+          22
+        ],
+        [
+          "About",
+          22
+        ],
+        [
+          "Contact",
+          22
+        ]
+      ],
+      "id": "UI-007",
+      "category": "layout"
+    },
+    {
+      "route": "/unknown-fit",
+      "viewport": "1920x1080",
+      "scenario": "layout shifts <=0.1",
+      "pass": true,
+      "detail": {
+        "cls": 0.0000433933626967693,
+        "lcp": 140,
+        "long": [],
+        "events": [],
+        "shifts": [
+          [
+            ""
+          ]
+        ],
+        "ttfb": 15.900000000139698,
+        "fcp": 140,
+        "load": 130.5,
+        "requests": 9,
+        "bytes": 178777,
+        "dom": 39,
+        "heap": 4244190,
+        "overflow": 0,
+        "title": "404",
+        "smallLinks": [],
+        "imgs": 0
+      },
+      "id": "",
+      "category": "performance"
+    },
+    {
+      "route": "/unknown-fit",
+      "viewport": "1920x1080",
+      "scenario": "No horizontal overflow",
+      "pass": true,
+      "detail": 0,
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/unknown-fit",
+      "viewport": "1920x1080",
+      "scenario": "Heading present",
+      "pass": true,
+      "detail": "404",
+      "id": "",
+      "category": "accessibility"
+    },
+    {
+      "route": "/unknown-fit",
+      "viewport": "1920x1080",
+      "scenario": "No broken completed photos",
+      "pass": true,
+      "detail": 0,
+      "id": "",
+      "category": "visual"
+    },
+    {
+      "route": "/unknown-fit",
+      "viewport": "1920x1080",
+      "scenario": "Navigation link heights >=24px",
+      "pass": true,
+      "detail": [],
+      "id": "",
+      "category": "layout"
+    },
+    {
+      "route": "/",
+      "viewport": "320x844",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/",
+      "viewport": "350x844",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/",
+      "viewport": "360x844",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/",
+      "viewport": "375x844",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/",
+      "viewport": "380x844",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/",
+      "viewport": "393x844",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/",
+      "viewport": "414x844",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/",
+      "viewport": "430x844",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/",
+      "viewport": "480x844",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/",
+      "viewport": "599x844",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/",
+      "viewport": "600x844",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/",
+      "viewport": "767x844",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/",
+      "viewport": "768x900",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/",
+      "viewport": "800x900",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/",
+      "viewport": "820x900",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/",
+      "viewport": "912x900",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/",
+      "viewport": "959x900",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/",
+      "viewport": "960x900",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": true,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/",
+      "viewport": "1024x900",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": true,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/",
+      "viewport": "1280x900",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": true,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/",
+      "viewport": "1440x900",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": true,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/",
+      "viewport": "1536x900",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": true,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/",
+      "viewport": "1600x900",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": true,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/",
+      "viewport": "2560x900",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": true,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/",
+      "viewport": "844x390",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/men",
+      "viewport": "320x844",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/men",
+      "viewport": "350x844",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/men",
+      "viewport": "360x844",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/men",
+      "viewport": "375x844",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/men",
+      "viewport": "380x844",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/men",
+      "viewport": "393x844",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/men",
+      "viewport": "414x844",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/men",
+      "viewport": "430x844",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/men",
+      "viewport": "480x844",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/men",
+      "viewport": "599x844",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/men",
+      "viewport": "600x844",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/men",
+      "viewport": "767x844",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/men",
+      "viewport": "768x900",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/men",
+      "viewport": "800x900",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/men",
+      "viewport": "820x900",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/men",
+      "viewport": "912x900",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/men",
+      "viewport": "959x900",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/men",
+      "viewport": "960x900",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": true,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/men",
+      "viewport": "1024x900",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": true,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/men",
+      "viewport": "1280x900",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": true,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/men",
+      "viewport": "1440x900",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": true,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/men",
+      "viewport": "1536x900",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": true,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/men",
+      "viewport": "1600x900",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": true,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/men",
+      "viewport": "2560x900",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": true,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/men",
+      "viewport": "844x390",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/women",
+      "viewport": "320x844",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/women",
+      "viewport": "350x844",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/women",
+      "viewport": "360x844",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/women",
+      "viewport": "375x844",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/women",
+      "viewport": "380x844",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/women",
+      "viewport": "393x844",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/women",
+      "viewport": "414x844",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/women",
+      "viewport": "430x844",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/women",
+      "viewport": "480x844",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/women",
+      "viewport": "599x844",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/women",
+      "viewport": "600x844",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/women",
+      "viewport": "767x844",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/women",
+      "viewport": "768x900",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/women",
+      "viewport": "800x900",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/women",
+      "viewport": "820x900",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/women",
+      "viewport": "912x900",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/women",
+      "viewport": "959x900",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/women",
+      "viewport": "960x900",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": true,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/women",
+      "viewport": "1024x900",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": true,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/women",
+      "viewport": "1280x900",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": true,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/women",
+      "viewport": "1440x900",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": true,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/women",
+      "viewport": "1536x900",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": true,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/women",
+      "viewport": "1600x900",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": true,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/women",
+      "viewport": "2560x900",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": true,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    },
+    {
+      "route": "/women",
+      "viewport": "844x390",
+      "scenario": "Breakpoint, content fit & header clearance",
+      "pass": true,
+      "detail": {
+        "overflow": 0,
+        "header": false,
+        "overlap": false,
+        "clip": []
+      },
+      "id": "",
+      "category": "responsive"
+    }
+  ]
+}

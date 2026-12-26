@@ -1,7 +1,8 @@
 import { useState } from "react";
-import Link from "next/link";
+import Link from "./store-link";
 import Image from "next/image";
 import {
+  Check,
   Minus,
   Plus,
   ShoppingBag,
@@ -14,6 +15,43 @@ import {
   ChevronDown,
 } from "lucide-react";
 import { product, photo, price, keyOf, total, type Item } from "./catalog";
+
+export function Thumbnail({
+  fit,
+  colour,
+  width,
+  height,
+  className,
+}: Pick<Item, "fit" | "colour"> & {
+  width: number;
+  height: number;
+  className?: string;
+}) {
+  const [failed, setFailed] = useState(false);
+  if (failed)
+    return (
+      <span
+        aria-hidden="true"
+        className={"colourFallback " + (className ?? "")}
+        style={{
+          width,
+          height,
+          backgroundColor: product.colours.find((c) => c.id === colour)?.hex,
+        }}
+      />
+    );
+  return (
+    <Image
+      src={photo(fit, colour)}
+      unoptimized
+      width={width}
+      height={height}
+      alt=""
+      className={className}
+      onError={() => setFailed(true)}
+    />
+  );
+}
 export function Quantity({
   value,
   change,
@@ -30,7 +68,9 @@ export function Quantity({
       >
         <Minus />
       </button>
-      {value}
+      <span className="quantityValue" key={value}>
+        {value}
+      </span>
       <button aria-label="Increase quantity" onClick={() => change(value + 1)}>
         <Plus />
       </button>
@@ -41,15 +81,23 @@ export function Shop({
   measure,
   item,
   set,
+  adding,
   buy,
 }: {
   measure: () => void;
   item: Item;
   set: (i: Item) => void;
-  buy: (now: boolean) => void;
+  adding: boolean;
+  buy: (now: boolean, button: HTMLButtonElement) => void;
 }) {
   const { fit, colour, size, qty } = item;
   const [zoom, zoomTo] = useState(false);
+  const [picture, setPicture] = useState<{
+    colour: string;
+    failed: boolean;
+  } | null>(null);
+  const pending = picture?.colour !== colour;
+  const failed = !pending && picture?.failed;
   const index = product.colours.findIndex((c) => c.id === colour);
   function select(id: string) {
     zoomTo(false);
@@ -69,12 +117,71 @@ export function Shop({
           <button
             type="button"
             className="zoom"
+            aria-busy={pending}
+            disabled={failed}
             aria-pressed={zoom}
-            aria-label={zoom ? "Show full outfit" : "Zoom in on fabric"}
+            aria-label={
+              failed
+                ? "Photo unavailable"
+                : zoom
+                  ? "Show full outfit"
+                  : "Zoom in on fabric"
+            }
             onClick={() => zoomTo(!zoom)}
           >
+            {failed && (
+              <strong role="status">
+                Photo unavailable. Try another colour.
+              </strong>
+            )}
             <Image
               key={colour}
+              hidden={!!failed}
+              onError={({ currentTarget }) => {
+                if (!currentTarget.isConnected) return;
+                currentTarget.parentElement!.style.backgroundImage = "none";
+                zoomTo(false);
+                setPicture({ colour, failed: true });
+              }}
+              onLoad={({ currentTarget: image }) => {
+                if (!image.isConnected) return;
+                setPicture({ colour, failed: false });
+                const frame = image.parentElement!;
+                const src = image.currentSrc;
+                const remember = () => {
+                  if (image.isConnected && image.currentSrc === src)
+                    frame.style.backgroundImage = 'url("' + src + '")';
+                };
+                if (
+                  frame.style.backgroundImage &&
+                  frame.style.backgroundImage !== "none" &&
+                  !matchMedia("(prefers-reduced-motion: reduce)").matches
+                ) {
+                  image
+                    .getAnimations()
+                    .filter((a) => a.id === "colour-change")
+                    .forEach((a) => a.cancel());
+                  // Expand from the selected thumbnail while the previous photo stays underneath.
+                  const origin = ((index + 0.5) / product.colours.length) * 100;
+                  image.animate(
+                    [
+                      {
+                        clipPath: "circle(0% at " + origin + "% 100%)",
+                        scale: "1.11",
+                      },
+                      {
+                        clipPath: "circle(145% at " + origin + "% 100%)",
+                        scale: "1",
+                      },
+                    ],
+                    {
+                      id: "colour-change",
+                      duration: 380,
+                      easing: "cubic-bezier(.32,.05,.15,1)",
+                    },
+                  ).onfinish = remember;
+                } else remember();
+              }}
               loading="eager"
               fill
               unoptimized
@@ -86,34 +193,44 @@ export function Shop({
                 " scrubs"
               }
             />
-            <span>{zoom ? <ZoomOut /> : <ZoomIn />}</span>
+            {pending && (
+              <strong className="photoLoading" role="status">
+                Loading {product.colours[index].name}&hellip;
+              </strong>
+            )}
+            {!failed && <span>{zoom ? <ZoomOut /> : <ZoomIn />}</span>}
           </button>
         </div>
         <div className="proofs" aria-label="Compare colours">
-          {product.colours.map((c) => (
+          {product.colours.map((c, i) => (
             <button
               key={c.id}
+              style={{ animationDelay: 120 + i * 55 + "ms" }}
               aria-label={"View " + c.name + " photo"}
               aria-pressed={c.id === colour}
               onClick={() => select(c.id)}
             >
-              <Image
-                src={photo(fit, c.id)}
-                unoptimized
-                width={94}
-                height={114}
-                alt=""
-              />
+              <Thumbnail fit={fit} colour={c.id} width={94} height={114} />
             </button>
           ))}
+          <span
+            aria-hidden="true"
+            className="photoSelection"
+            style={{
+              transform:
+                "translateX(calc(" + index * 100 + "% + " + index * 8 + "px))",
+            }}
+          />
         </div>
         <div className="galleryControls">
           <button aria-label="Previous colour" onClick={() => step(-1)}>
             <ChevronLeft />
           </button>
           <span aria-live="polite">
-            {product.colours[index].name} &nbsp; / &nbsp; {index + 1} of{" "}
-            {product.colours.length}
+            <span key={colour} className="photoCaption">
+              {product.colours[index].name} &nbsp; / &nbsp; {index + 1} of{" "}
+              {product.colours.length}
+            </span>
           </span>
           <button aria-label="Next colour" onClick={() => step(1)}>
             <ChevronRight />
@@ -163,12 +280,30 @@ export function Shop({
         </div>
         <div className="flex gap-3 mb-3">
           <Quantity value={qty} change={(n) => set({ ...item, qty: n })} />
-          <button className="cta grow" onClick={() => buy(false)}>
-            <ShoppingBag />
-            Add to Cart
+          <button
+            className="cta grow addButton"
+            aria-label={adding ? "Added to cart" : "Add to Cart"}
+            aria-disabled={adding}
+            onClick={(event) => buy(false, event.currentTarget)}
+          >
+            <span role="status">
+              {adding ? (
+                <span className="added">
+                  <Check /> Added
+                </span>
+              ) : (
+                <span>
+                  <ShoppingBag /> Add to Cart
+                </span>
+              )}
+            </span>
           </button>
         </div>
-        <button className="cta outlineBtn w-full" onClick={() => buy(true)}>
+        <button
+          className="cta outlineBtn w-full"
+          disabled={adding}
+          onClick={(event) => buy(true, event.currentTarget)}
+        >
           Buy Now
         </button>
         <details className="mt-6">
@@ -214,13 +349,12 @@ export function Summary({
     <>
       {items.map((i) => (
         <div className="line flex gap-4" key={keyOf(i)}>
-          <Image
+          <Thumbnail
+            fit={i.fit}
+            colour={i.colour}
             width={76}
             height={116}
-            unoptimized
             className="object-cover object-top self-start"
-            alt=""
-            src={photo(i.fit, i.colour)}
           />
           <div className="grow">
             {product.name}

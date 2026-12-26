@@ -1,0 +1,526 @@
+{
+  "date": "2026-12-26T16:22:50.857Z",
+  "os": "10.0.22631",
+  "browser": "159.0.8154.113",
+  "rows": [
+    {
+      "route": "/",
+      "viewport": "390x844",
+      "scenario": "Touch menu",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/",
+      "viewport": "390x844",
+      "scenario": "Arrow transfers focus",
+      "pass": false,
+      "detail": "A.category",
+      "id": "UI-003",
+      "category": "accessibility"
+    },
+    {
+      "route": "/",
+      "viewport": "390x844",
+      "scenario": "Reduced carousel manual",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/men",
+      "viewport": "390x844",
+      "scenario": "Guide",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/men",
+      "viewport": "390x844",
+      "scenario": "dialog Required fields",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/men",
+      "viewport": "390x844",
+      "scenario": "dialog Invalid phone and email",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/men",
+      "viewport": "390x844",
+      "scenario": "dialog Whitespace rejected",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/men",
+      "viewport": "390x844",
+      "scenario": "dialog Whitespace correction focuses name",
+      "pass": false,
+      "detail": "BUTTON.cta",
+      "id": "UI-005",
+      "category": "accessibility"
+    },
+    {
+      "route": "/men",
+      "viewport": "390x844",
+      "scenario": "dialog Preview confirmation",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/men",
+      "viewport": "390x844",
+      "scenario": "dialog Review focus",
+      "pass": false,
+      "detail": "BODY.",
+      "id": "UI-005",
+      "category": "accessibility"
+    },
+    {
+      "route": "/men",
+      "viewport": "390x844",
+      "scenario": "dialog Long unbroken message fits",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/men",
+      "viewport": "390x844",
+      "scenario": "dialog Edit retains data",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/men",
+      "viewport": "390x844",
+      "scenario": "dialog Edit focus",
+      "pass": false,
+      "detail": "BODY.",
+      "id": "UI-005",
+      "category": "accessibility"
+    },
+    {
+      "route": "/",
+      "viewport": "390x844",
+      "scenario": "#contact Required fields",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/",
+      "viewport": "390x844",
+      "scenario": "#contact Invalid phone and email",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/",
+      "viewport": "390x844",
+      "scenario": "#contact Whitespace rejected",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/",
+      "viewport": "390x844",
+      "scenario": "#contact Whitespace correction focuses name",
+      "pass": false,
+      "detail": "BUTTON.cta",
+      "id": "UI-005",
+      "category": "accessibility"
+    },
+    {
+      "route": "/",
+      "viewport": "390x844",
+      "scenario": "#contact Preview confirmation",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/",
+      "viewport": "390x844",
+      "scenario": "#contact Review focus",
+      "pass": false,
+      "detail": "BODY.",
+      "id": "UI-005",
+      "category": "accessibility"
+    },
+    {
+      "route": "/",
+      "viewport": "390x844",
+      "scenario": "#contact Long unbroken message fits",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/",
+      "viewport": "390x844",
+      "scenario": "#contact Edit retains data",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/",
+      "viewport": "390x844",
+      "scenario": "#contact Edit focus",
+      "pass": false,
+      "detail": "BODY.",
+      "id": "UI-005",
+      "category": "accessibility"
+    },
+    {
+      "route": "/",
+      "viewport": "1366x768",
+      "scenario": "Skip focused",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/#main",
+      "viewport": "1366x768",
+      "scenario": "Skip targets main",
+      "pass": true,
+      "detail": "MAIN.",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/#main",
+      "viewport": "1366x768",
+      "scenario": "Privacy Policy",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/#main",
+      "viewport": "1366x768",
+      "scenario": "Terms and Conditions",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/#main",
+      "viewport": "1366x768",
+      "scenario": "Search gets focus",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/#main",
+      "viewport": "1366x768",
+      "scenario": "Filter ",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/#main",
+      "viewport": "1366x768",
+      "scenario": "Filter women",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/#main",
+      "viewport": "1366x768",
+      "scenario": "Filter men navy",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/#main",
+      "viewport": "1366x768",
+      "scenario": "Filter women's gray",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/#main",
+      "viewport": "1366x768",
+      "scenario": "Filter unknown",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/#main",
+      "viewport": "1366x768",
+      "scenario": "Filter feedback live",
+      "pass": false,
+      "detail": "",
+      "id": "UI-006",
+      "category": "accessibility"
+    },
+    {
+      "route": "/#main",
+      "viewport": "1366x768",
+      "scenario": "Search Escape clears or closes",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/#main",
+      "viewport": "1366x768",
+      "scenario": "Focus restored after Escape",
+      "pass": true,
+      "detail": "BUTTON.icon",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/#main",
+      "viewport": "1366x768",
+      "scenario": "Empty bag",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/women",
+      "viewport": "1366x768",
+      "scenario": "Thumbnail hover",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/women?colour=wine",
+      "viewport": "1366x768",
+      "scenario": "Quick gallery ends on Wine",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/women?colour=wine",
+      "viewport": "1366x768",
+      "scenario": "Zoom state",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/women?colour=grey",
+      "viewport": "1366x768",
+      "scenario": "Reset zoom",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/women?colour=grey",
+      "viewport": "1366x768",
+      "scenario": "Size XS",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/women?colour=grey",
+      "viewport": "1366x768",
+      "scenario": "Size S",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/women?colour=grey",
+      "viewport": "1366x768",
+      "scenario": "Size M",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/women?colour=grey",
+      "viewport": "1366x768",
+      "scenario": "Size L",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/women?colour=grey",
+      "viewport": "1366x768",
+      "scenario": "Size XL",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/women?colour=grey",
+      "viewport": "1366x768",
+      "scenario": "Size XXL",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/women?colour=grey",
+      "viewport": "1366x768",
+      "scenario": "Lower bound",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/women?colour=grey",
+      "viewport": "1366x768",
+      "scenario": "Add feedback <400ms",
+      "pass": true,
+      "detail": [
+        4.300000000046566,
+        845
+      ],
+      "id": "",
+      "category": "performance"
+    },
+    {
+      "route": "/women?colour=grey",
+      "viewport": "1366x768",
+      "scenario": "Drawer starts within 400ms",
+      "pass": false,
+      "detail": [
+        4.300000000046566,
+        845
+      ],
+      "id": "UI-001",
+      "category": "performance"
+    },
+    {
+      "route": "/women?colour=grey",
+      "viewport": "1366x768",
+      "scenario": "Double add deduplicated",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/women?colour=grey",
+      "viewport": "1366x768",
+      "scenario": "Focus restored after add",
+      "pass": false,
+      "detail": "BODY.",
+      "id": "UI-002",
+      "category": "accessibility"
+    },
+    {
+      "route": "/women?colour=grey",
+      "viewport": "1366x768",
+      "scenario": "Escape interrupts pending bag",
+      "pass": false,
+      "detail": "BUTTON.icon",
+      "id": "UI-001",
+      "category": "functional"
+    },
+    {
+      "route": "/women?colour=grey",
+      "viewport": "1366x768",
+      "scenario": "Remove last",
+      "pass": true,
+      "detail": "",
+      "id": "",
+      "category": "functional"
+    },
+    {
+      "route": "/women?colour=grey",
+      "viewport": "1366x768",
+      "scenario": "Remove keeps focus inside",
+      "pass": false,
+      "detail": "BODY.",
+      "id": "UI-002",
+      "category": "accessibility"
+    },
+    {
+      "route": "/men",
+      "viewport": "1366x768",
+      "scenario": "Latest navigation wins",
+      "pass": false,
+      "detail": "http://127.0.0.1:3077/men",
+      "id": "UI-004",
+      "category": "functional"
+    },
+    {
+      "route": "/men",
+      "viewport": "1366x768",
+      "scenario": "Reduced motion disables hover scaling",
+      "pass": false,
+      "detail": "",
+      "id": "UI-008",
+      "category": "accessibility"
+    },
+    {
+      "route": "/men?colour=black",
+      "viewport": "1366x768",
+      "scenario": "Failed photo replaces stale background",
+      "pass": false,
+      "detail": "url(\"http://127.0.0.1:3077/au/Men-navy.webp\")",
+      "id": "UI-009",
+      "category": "functional"
+    }
+  ]
+}

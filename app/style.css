@@ -1,7 +1,7 @@
 @import "tailwindcss";
 :root {
   --blue: #033bd7;
-  --display: "Cormorant Garamond", Georgia, serif;
+  --display: "Cormorant Garamond", "SO BEAU Fallback", Georgia, serif;
   --mist: #f1f5f8;
   --ink: #20242d;
   --ice: #e1f2ff;
@@ -119,13 +119,12 @@ header nav {
 .campaignPhoto img {
   object-fit: cover;
   object-position: 54% top;
-  animation: portraitIn 0.8s cubic-bezier(0.2, 0.65, 0.2, 1);
+  animation: portraitIn 1.42s cubic-bezier(0.18, 0.72, 0.19, 1);
   transform-origin: 50% 0;
 }
 @keyframes portraitIn {
   from {
-    opacity: 0.55;
-    transform: scale(1.035);
+    transform: scale(1.18);
   }
 }
 .discover {
@@ -145,7 +144,7 @@ header nav {
 }
 @keyframes appear {
   from {
-    opacity: 0.55;
+    opacity: 0;
   }
 }
 .heroCopy {
@@ -212,7 +211,6 @@ p {
   background: transparent;
   color: var(--blue);
 }
-.cta:hover,
 .sizes button:hover {
   border-color: var(--pressed);
   background: var(--pressed);
@@ -228,8 +226,17 @@ h2 {
   color: var(--ink);
   margin-bottom: 12px;
 }
+/* Keep captions and controls in view. Only the photo row flexes. */
+#collections {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  block-size: calc(100svh - var(--head));
+  max-block-size: calc(130vw + 310px);
+  padding-block: clamp(14px, 4svh, 52px);
+}
 .collectionIntro {
-  margin-bottom: 30px;
+  margin-bottom: clamp(12px, 2.8svh, 28px);
 }
 .collectionIntro h2 {
   margin: 0 0 10px;
@@ -240,15 +247,119 @@ h2 {
 .collectionIntro p {
   font-size: 16px;
 }
-.categoryGrid {
+.fitViewport {
+  min-height: 0;
+  width: 100%;
+  overflow: clip;
+}
+.fitTrack {
+  height: 100%;
+  display: flex;
+  width: 100%;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.fitSlide {
+  min-height: 0;
+  flex: 0 0 100%;
+  min-width: 0;
+}
+@media (width < 768px) {
+  .fitSlide .category {
+    transition: opacity 0.38s ease;
+  }
+  .fitSlide[aria-hidden="true"] .category {
+    opacity: 0;
+    pointer-events: none;
+    transition-duration: 0.12s;
+  }
+  .fitViewport[data-dragging="true"] .fitSlide .category {
+    opacity: 1;
+  }
+  .fitSlide[aria-hidden="true"] img {
+    scale: 1.04;
+  }
+  .fitSlide .category span {
+    transition: opacity 0.38s ease;
+  }
+  .fitSlide:not([data-leading="true"]) .category span {
+    opacity: 0;
+  }
+}
+.fitSlide img {
+  transition:
+    scale 0.85s cubic-bezier(0.2, 0.7, 0.25, 1),
+    transform 0.42s;
+}
+.category:focus-visible {
+  outline-offset: -2px;
+}
+.fitControls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: clamp(8px, 2svh, 20px);
+}
+.fitControls button {
   display: grid;
-  gap: 32px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  transition:
+    background-color 0.24s,
+    color 0.24s,
+    border-color 0.24s;
+}
+.fitControls button:hover,
+.fitControls button:focus-visible {
+  color: var(--blue);
+  border-color: var(--blue);
+  background: var(--surface);
+}
+.fitProgress {
+  height: 2px;
+  background: var(--line);
+  flex: 1;
+  margin-right: 10px;
+}
+.fitProgress i {
+  width: 50%;
+  display: block;
+  height: 100%;
+  background: var(--blue);
+  transition: transform 0.36s cubic-bezier(0.2, 0.7, 0.25, 1);
+}
+.fitControls button:first-child {
+  border: none;
+  width: 44px;
+}
+@media (min-width: 768px) {
+  #collections {
+    max-block-size: calc(60vw + 210px);
+    max-inline-size: 210svh;
+    margin-inline: auto;
+    padding-block: clamp(14px, 3.6svh, 52px);
+  }
+  .fitViewport {
+    overflow: visible;
+  }
+  .fitTrack {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2vw;
+    touch-action: auto;
+    user-select: auto;
+  }
 }
 .category {
-  display: block;
+  height: 100%;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
 }
 .categoryFrame {
-  aspect-ratio: 1.18;
+  min-height: 0;
   overflow: hidden;
   background: var(--mist);
 }
@@ -282,14 +393,56 @@ h2 {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    margin-bottom: 2.6vw;
+    gap: 18px;
+    margin-bottom: clamp(12px, 3svh, 36px);
   }
   .collectionIntro h2 {
     margin: 0;
+    font-size: clamp(40px, min(4.65vw, 9svh), 86px);
   }
-  .categoryGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2vw;
+}
+
+@media (max-height: 560px) {
+  #collections {
+    padding-block: 10px;
+  }
+  .collectionIntro {
+    margin-bottom: 10px;
+  }
+  .collectionIntro h2 {
+    font-size: clamp(30px, 8svh, 40px);
+  }
+  #collections .collectionIntro p {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .category span {
+    padding-top: 6px;
+    font-size: 30px;
+  }
+}
+@media (width < 768px) and (min-width: 460px) and (max-height: 560px) {
+  #collections {
+    grid-template-columns: minmax(185px, 36%) minmax(0, 1fr);
+    grid-template-rows: 1fr 1fr;
+    column-gap: 4vw;
+  }
+  .collectionIntro {
+    align-self: end;
+  }
+  .fitViewport {
+    grid-area: 1/2/3/3;
+  }
+  .fitControls {
+    align-self: start;
+  }
+}
+@media (width < 460px) and (max-height: 480px) {
+  #collections {
+    min-block-size: 295px;
+  }
+  .collectionIntro h2 {
+    margin-bottom: 2px;
   }
 }
 .split {
@@ -435,11 +588,11 @@ dialog {
   transition: transform 0.26s ease-out;
   transform: translateX(100%);
 }
-dialog[open] {
+dialog[open]:not([data-closing]) {
   transform: none;
 }
 @starting-style {
-  dialog[open] {
+  dialog[open]:not([data-closing]) {
     transform: translateX(100%);
   }
 }
@@ -512,9 +665,6 @@ dialog nav {
   .wrap {
     padding: 6vw 5.6%;
   }
-  #collections {
-    padding-top: 4.6vw;
-  }
 
   .split {
     grid-template-columns: 1fr 1fr;
@@ -581,6 +731,9 @@ dialog nav {
 }
 @media (prefers-reduced-motion: reduce) {
   *,
+  *::before,
+  *::after,
+  dialog::backdrop,
   html {
     scroll-behavior: auto;
     transition: none !important;
@@ -616,33 +769,22 @@ dialog nav {
   .swatch span {
     transition: transform 0.28s ease-out;
   }
-  .heroCopy > *,
+  .heroCopy p,
+  .heroCopy .actions,
   .reveal,
   .collectionTitle,
   .collectionPage .options {
     animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.25, 1) both;
   }
-  .heroCopy h1 {
-    animation-delay: 60ms;
-  }
-  .heroCopy p {
-    animation-delay: 120ms;
-  }
-  .heroCopy .actions {
-    animation-delay: 180ms;
-  }
-  @media (min-width: 768px) {
-    .category.reveal + .category,
-    #contact form.reveal {
-      animation-delay: 80ms;
-    }
-  }
   @media (hover: hover) {
     .category:hover img {
-      transform: scale(1.025);
+      transform: scale(1.065);
       transform-origin: top center;
     }
-    .category:hover svg,
+    .category:hover svg {
+      transform: translate(4px, -4px);
+    }
+
     .cta:hover svg.lucide-arrow-right {
       transform: translateX(4px);
     }
@@ -654,10 +796,7 @@ dialog nav {
     animation-delay: 0.14s;
   }
   .collectionPage .portrait {
-    animation: unveil 0.65s cubic-bezier(0.2, 0.7, 0.25, 1) both;
-  }
-  .portrait img {
-    animation: appear 0.26s ease-out;
+    animation: unveil 0.48s cubic-bezier(0.2, 0.7, 0.25, 1) both;
   }
 }
 @keyframes rise {
@@ -668,7 +807,8 @@ dialog nav {
 }
 @keyframes unveil {
   from {
-    clip-path: inset(0 0 100% 0);
+    clip-path: inset(0 44% 0 44%);
+    opacity: 0;
   }
   to {
     clip-path: inset(0);
@@ -893,6 +1033,7 @@ footer p {
   width: 100%;
   height: 100%;
   cursor: zoom-in;
+  background: center top / cover no-repeat;
 }
 .zoom img {
   transition: transform 0.42s;
@@ -1044,7 +1185,14 @@ dialog .entry {
 .proofs button:hover img {
   transform: scale(1.04);
 }
-.proofs button[aria-pressed="true"] {
+.proofs {
+  position: relative;
+}
+.photoSelection {
+  position: absolute;
+  inset: 0;
+  width: calc((100% - 32px) / 5);
+  pointer-events: none;
   outline: 1px solid var(--blue);
   outline-offset: 2px;
 }
@@ -1161,4 +1309,611 @@ dialog nav a:is([aria-current], :hover, :focus-visible)::after {
   .eyebrow {
     letter-spacing: 0.09em;
   }
+}
+
+/* Headline masks allow room for italic overhangs and descenders. */
+
+.headlineLine {
+  display: block;
+  overflow: clip;
+  padding: 0.08em 0.08em 0.28em;
+  margin: -0.08em -0.08em -0.28em;
+}
+.heroCopy h1 {
+  display: grid;
+}
+.headlineLine > * {
+  display: inline-block;
+}
+.headlineLine em {
+  position: relative;
+}
+.headlineLine svg {
+  position: absolute;
+  top: 112%;
+  left: 1%;
+  width: 98%;
+  height: 0.14em;
+  pointer-events: none;
+}
+.cta {
+  background-image: linear-gradient(var(--pressed), var(--pressed));
+  background-size: 0 100%;
+  background-repeat: no-repeat;
+}
+.cta:is(:hover, :focus-visible) {
+  background-size: 100% 100%;
+  border-color: var(--pressed);
+  color: white;
+}
+.outlineBtn {
+  background-image: linear-gradient(var(--blue), var(--blue));
+}
+dialog::backdrop {
+  backdrop-filter: blur(4px);
+}
+dialog[data-closing] {
+  pointer-events: none;
+}
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+@keyframes liftLine {
+  from {
+    opacity: 0;
+    transform: translateY(134%) rotate(5deg);
+  }
+}
+@keyframes enterSide {
+  from {
+    opacity: 0;
+    transform: translateX(var(--offset, 18px));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --ease: cubic-bezier(0.2, 0.72, 0.23, 1);
+  }
+  header,
+  .heroCopy .eyebrow {
+    animation: drop 0.4s var(--ease) backwards;
+  }
+  header .logo,
+  footer.reveal {
+    animation: appear 0.5s ease-out backwards;
+  }
+
+  .heroCopy .eyebrow::before {
+    transform-origin: left;
+    animation: ink 0.55s var(--ease) backwards;
+  }
+  .headlineLine > * {
+    transform-origin: left bottom;
+    animation: liftLine 0.67s var(--ease) backwards;
+    animation-delay: var(--start, 60ms);
+  }
+  .headlineLine:last-child {
+    --start: 245ms;
+  }
+  .headlineLine > :nth-child(2) {
+    animation-delay: calc(var(--start, 60ms) + 60ms);
+  }
+  .headlineLine > :last-child {
+    animation-delay: calc(var(--start, 60ms) + 120ms);
+  }
+  .headlineLine svg {
+    transform-origin: left;
+    animation: ink 0.55s 0.82s var(--ease) backwards;
+  }
+  .heroCopy p {
+    animation-delay: 0.46s;
+  }
+  .heroCopy .actions {
+    animation-delay: 0.58s;
+  }
+  .actions .cta {
+    position: relative;
+    overflow: hidden;
+  }
+  .actions .cta::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      105deg,
+      transparent 25%,
+      #ffffff5c,
+      transparent 75%
+    );
+    transform: translateX(-100%);
+    animation: sweep 0.85s 1.05s ease-in-out;
+  }
+  .campaignPhoto::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(115deg, var(--blue), #164ad4);
+    animation: portraitWipe 0.87s cubic-bezier(0.68, 0, 0.2, 1) forwards;
+  }
+  .collectionIntro.reveal {
+    animation: none;
+  }
+  .collectionIntro.reveal > * {
+    animation: rise 0.55s var(--ease) backwards;
+  }
+
+  .collectionIntro.reveal p {
+    animation-delay: 110ms;
+  }
+  .fitViewport.reveal .categoryFrame,
+  #about img.reveal {
+    animation: openFrame 0.82s cubic-bezier(0.55, 0.03, 0.19, 1) backwards;
+  }
+  .fitViewport.reveal .categoryFrame img {
+    animation: settlePhoto 1.1s var(--ease) backwards;
+  }
+  .fitViewport.reveal .category > span {
+    animation: rise 0.55s 0.36s var(--ease) backwards;
+  }
+  .story.reveal {
+    --offset: 42px;
+  }
+  .story.reveal details {
+    animation: rise 0.5s 0.14s var(--ease) backwards;
+  }
+  .story.reveal details:nth-of-type(2) {
+    animation-delay: 0.22s;
+  }
+  .story.reveal details:nth-of-type(3) {
+    animation-delay: 0.3s;
+  }
+  @media (min-width: 768px) {
+    .fitSlide:first-child {
+      --crop: 0 0 0 100%;
+    }
+    .fitSlide:last-child {
+      --crop: 0 100% 0 0;
+    }
+    #about img {
+      --crop: 0 100% 0 0;
+    }
+  }
+  @media (width < 768px) {
+    .fitViewport.reveal {
+      animation: none;
+    }
+    .campaignPhoto::after {
+      animation-name: liftCurtain;
+      animation-delay: 0.14s;
+      animation-fill-mode: both;
+    }
+  }
+  #contact label.reveal:nth-child(3) {
+    animation-delay: 50ms;
+  }
+  #contact label.reveal:nth-child(4) {
+    animation-delay: 100ms;
+  }
+  #contact label.reveal:nth-child(5) {
+    animation-delay: 150ms;
+  }
+  .entry .review {
+    animation: rise 0.32s var(--ease);
+  }
+  @media (min-width: 768px) {
+    #about {
+      overflow-x: clip;
+    }
+    .fitViewport.reveal {
+      animation: none;
+    }
+    #about > .story.reveal,
+    .collectionPage .options {
+      animation: enterSide 0.46s var(--ease) backwards;
+    }
+
+    .collectionPage .options {
+      animation-delay: 140ms;
+    }
+  }
+  .swatch {
+    animation: rise 0.38s var(--ease) 0.26s backwards;
+  }
+  .swatch:nth-child(2) {
+    animation-delay: 0.305s;
+  }
+  .swatch:nth-child(3) {
+    animation-delay: 0.35s;
+  }
+  .swatch:nth-child(4) {
+    animation-delay: 0.395s;
+  }
+  .swatch:nth-child(5) {
+    animation-delay: 0.44s;
+  }
+  .sizes button,
+  .cta,
+  .icon,
+  .fitControls button,
+  .quantity button {
+    transition:
+      background-size 0.32s var(--ease),
+      border-color 0.22s,
+      color 0.2s,
+      background-color 0.22s,
+      scale 0.16s;
+  }
+  :is(.cta, button:not(:disabled)):active {
+    scale: 0.97;
+  }
+  .discover svg {
+    transition: transform 0.25s;
+  }
+  .discover:hover svg {
+    transform: translate(2px, -2px);
+  }
+  dialog::backdrop {
+    transition: opacity 0.23s;
+  }
+  dialog[data-closing]::backdrop {
+    opacity: 0;
+  }
+  @starting-style {
+    dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+  dialog nav a {
+    animation: drop 0.36s var(--ease) 80ms backwards;
+  }
+  dialog nav a:nth-child(2) {
+    animation-delay: 125ms;
+  }
+  dialog nav a:nth-child(3) {
+    animation-delay: 170ms;
+  }
+  dialog nav a:nth-child(4) {
+    animation-delay: 215ms;
+  }
+  dialog nav a:nth-child(5) {
+    animation-delay: 260ms;
+  }
+  dialog nav a:nth-child(6) {
+    animation-delay: 305ms;
+  }
+  @supports (interpolate-size: allow-keywords) {
+    details::details-content {
+      interpolate-size: allow-keywords;
+      height: 0;
+      opacity: 0;
+      overflow: clip;
+      transition:
+        height 0.24s var(--ease),
+        opacity 0.2s,
+        content-visibility 0.24s allow-discrete;
+    }
+    details[open]::details-content {
+      height: auto;
+      opacity: 1;
+    }
+  }
+}
+
+/* Gallery and shopping bag feedback */
+.bagFlight {
+  position: fixed;
+  z-index: 10;
+  top: -48px;
+  left: -38px;
+  width: 76px;
+  height: 96px;
+  pointer-events: none;
+  background: white center top / cover;
+  border: 2px solid white;
+  border-radius: 6px;
+  box-shadow:
+    0 12px 30px #12284a38,
+    0 0 0 2px #033bd74d;
+}
+.addButton [role="status"] > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.addButton[aria-disabled="true"] {
+  opacity: 1;
+  background: var(--pressed);
+}
+.photoCaption,
+.quantityValue {
+  display: inline-block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .photoSelection {
+    transition: transform 0.36s var(--ease);
+    animation: appear 0.4s 0.35s backwards;
+  }
+  .proofs button {
+    animation: rise 0.5s var(--ease) backwards;
+  }
+  .photoCaption,
+  .quantityValue,
+  .added {
+    animation: rise 0.3s var(--ease);
+  }
+  .added path {
+    stroke-dasharray: 24;
+    animation: checkStroke 0.3s ease-out backwards;
+  }
+  .galleryControls button svg {
+    transition: transform 0.24s var(--ease);
+  }
+  .galleryControls button:first-child:hover svg {
+    transform: translateX(-3px);
+  }
+  .galleryControls button:last-child:hover svg {
+    transform: translateX(3px);
+  }
+  dialog .line:has(.quantity) {
+    animation: rise 0.36s var(--ease) 0.1s backwards;
+  }
+}
+@keyframes checkStroke {
+  from {
+    stroke-dashoffset: 24;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portrait .zoom {
+    animation: settlePortrait 0.56s var(--ease);
+  }
+  .portrait::after,
+  .addButton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .portrait::after {
+    background: linear-gradient(110deg, var(--blue), #3868ed);
+    animation: liftCurtain 0.45s cubic-bezier(0.65, 0, 0.2, 1) forwards;
+  }
+  .swatch[aria-pressed="true"] span,
+  .sizes button[aria-pressed="true"] {
+    animation: selectPop 0.4s var(--ease);
+  }
+  .addButton {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .addButton::after {
+    background: linear-gradient(
+      110deg,
+      transparent 29%,
+      #ffffff52 49%,
+      transparent 69%
+    );
+    transform: translateX(-100%);
+  }
+  .addButton.reveal {
+    animation: none;
+  }
+  .addButton.reveal::after {
+    animation: sweep 0.9s 0.44s ease-in-out;
+  }
+  .addButton[aria-disabled="true"]::after {
+    animation: confirmSweep 0.26s ease-out;
+  }
+  .addButton[aria-disabled="true"] {
+    animation: selectPop 0.27s var(--ease);
+  }
+  [data-catching] > svg {
+    animation: catchItem 0.17s 0.16s ease-out;
+  }
+  [data-catching]::before,
+  .bagBurst {
+    position: absolute;
+    pointer-events: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid var(--blue);
+    animation: impact 0.16s 0.15s ease-out both;
+  }
+  [data-catching]::before {
+    content: "";
+    border-width: 1px;
+    animation-delay: 0.17s;
+  }
+}
+@keyframes settlePortrait {
+  from {
+    transform: scale(1.22);
+  }
+}
+@keyframes liftCurtain {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-101%);
+  }
+}
+@keyframes selectPop {
+  0% {
+    scale: 0.85;
+  }
+  55% {
+    scale: 1.065;
+  }
+  100% {
+    scale: 1;
+  }
+}
+@keyframes sweep {
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes confirmSweep {
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes catchItem {
+  0% {
+    transform: translateY(0);
+  }
+  32% {
+    transform: translateY(4px) scale(0.9);
+    color: var(--blue);
+  }
+  65% {
+    transform: translateY(-3px) scale(1.25) rotate(-9deg);
+    color: var(--blue);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes impact {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.25);
+  }
+}
+
+@keyframes ink {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes portraitWipe {
+  from {
+    clip-path: polygon(-25% 0, 100% 0, 100% 100%, 0 100%);
+  }
+  to {
+    clip-path: polygon(100% 0, 100% 0, 100% 100%, 125% 100%);
+  }
+}
+@keyframes openFrame {
+  from {
+    clip-path: inset(var(--crop, 0 0 100% 0));
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes settlePhoto {
+  from {
+    transform: scale(1.17);
+  }
+}
+
+/* Keep the two headline lines stable during font swap. */
+@font-face {
+  font-family: "SO BEAU Fallback";
+  src: local("Georgia");
+  size-adjust: 86%;
+  font-weight: 500;
+}
+@font-face {
+  font-family: "SO BEAU Fallback";
+  src: local("Georgia Italic");
+  size-adjust: 86%;
+  font-weight: 500;
+  font-style: italic;
+}
+header nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+header nav a::after {
+  bottom: 7px;
+}
+.discover,
+.switchFit {
+  min-height: 44px;
+}
+body:has(.routePending) header::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--blue);
+  transform-origin: left;
+  animation: ink 0.35s ease-out;
+}
+a:has(.routePending) {
+  cursor: progress;
+}
+.zoom:disabled {
+  opacity: 1;
+  background-color: var(--mist);
+}
+.zoom strong {
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  font-weight: 500;
+  padding: 10px 14px;
+  border-radius: 3px;
+  font-size: 14px;
+  max-width: 90%;
+  width: max-content;
+}
+.zoom[aria-busy="true"] {
+  background-color: var(--mist);
+  background-blend-mode: soft-light;
+}
+.zoom strong.photoLoading {
+  top: auto;
+  bottom: 12px;
+  transform: translateX(-50%);
+  font-size: 13px;
+  pointer-events: none;
+}
+.addButton[aria-disabled="true"] {
+  cursor: progress;
+}
+dialog :is(input, textarea, .review h3, button) {
+  scroll-margin-top: 96px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .proofs button:hover img,
+  .fitSlide[aria-hidden="true"] img {
+    transform: none;
+    scale: 1;
+  }
+}
+
+.colourFallback {
+  display: block;
+  flex-shrink: 0;
+  border-radius: 2px;
+}
+.proofs .colourFallback {
+  width: 100% !important;
+  height: 100% !important;
 }
