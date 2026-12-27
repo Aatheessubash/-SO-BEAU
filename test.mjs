@@ -59,7 +59,7 @@ try {
         .locator(".fitSlide[data-leading=true] .category[href='/" + path + "']")
         .count())
     )
-      await button("Next collection");
+      await page.locator(".fitSlide[data-leading=true] a").press("ArrowRight");
     await click(".fitSlide[data-leading=true] .category[href='/" + path + "']");
     await page.waitForURL("**/" + path);
     assert.equal(

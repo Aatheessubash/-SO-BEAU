@@ -21,9 +21,9 @@ try {
     );
     assert.equal(await hero.locator("button").count(), 0);
     assert.doesNotMatch(await hero.innerText(), /Navy Blue|Forest Green/);
-    if (width < 768) await btn("Next collection");
+    await p.locator(".fitSlide[data-leading=true] a").press("ArrowRight");
     await p
-      .locator('.fitSlide[aria-hidden=false] .category[href="/women"]')
+      .locator('.fitSlide[data-leading=true] .category[href="/women"]')
       .click();
     await p.waitForURL("**/women");
     await p.waitForTimeout(320);
