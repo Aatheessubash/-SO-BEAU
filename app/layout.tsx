@@ -1,8 +1,12 @@
-﻿import "@fontsource-variable/dm-sans";
-import "@fontsource/cormorant-garamond/latin-500.css";
-import "@fontsource/cormorant-garamond/latin-500-italic.css";
+import { Inter } from "next/font/google";
 import "./style.css";
-export const viewport = { themeColor: "#033BD7" };
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+export const viewport = { themeColor: "#112640" };
 export const metadata = {
   openGraph: {
     title: "SO BEAU | Premium Medical Apparel",
@@ -11,11 +15,11 @@ export const metadata = {
   },
   title: "SO BEAU | Premium Medical Apparel",
   description:
-    "Explore the Essential Scrub by SO BEAU. Medical scrubs for women and men in five distinctive colours.",
+    "Shop women’s scrub tops and pants in three coordinating colours. Choose each piece in your own size.",
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-AU" data-scroll-behavior="smooth">
+    <html lang="en-AU" className={inter.variable} data-scroll-behavior="smooth">
       <body>{children}</body>
     </html>
   );

@@ -14,7 +14,7 @@ import {
   Ruler,
   ChevronDown,
 } from "lucide-react";
-import { product, photo, price, keyOf, total, type Item } from "./catalog";
+import { styles, pieceName, pieceUrl, product, photo, price, keyOf, total, type Item } from "./catalog";
 
 export function Thumbnail({
   fit,
@@ -90,7 +90,7 @@ export function Shop({
   adding: boolean;
   buy: (now: boolean, button: HTMLButtonElement) => void;
 }) {
-  const { fit, colour, size, qty } = item;
+  const { fit, style, colour, size, qty } = item;
   const [zoom, zoomTo] = useState(false);
   const [picture, setPicture] = useState<{
     colour: string;
@@ -201,6 +201,7 @@ export function Shop({
             {!failed && <span>{zoom ? <ZoomOut /> : <ZoomIn />}</span>}
           </button>
         </div>
+        {fit === "Pants" && <small>Illustrative product image</small>}
         <div className="proofs" aria-label="Compare colours">
           {product.colours.map((c, i) => (
             <button
@@ -238,11 +239,13 @@ export function Shop({
         </div>
       </div>
       <div className="options">
-        <div className="eyebrow">{fit} &middot; Scrub set</div>
-        <h2>{product.name}</h2>
+        <div className="eyebrow">Women &middot; {fit}</div>
+        <h2>{pieceName(style, fit)}</h2>
+        <nav className="style-choices" aria-label="Choose a style">
+          {styles.map(option => <Link key={option} href={pieceUrl(option, fit, colour)} aria-current={option === style ? "page" : undefined}>{option}</Link>)}
+        </nav>
         <p>
-          A short-sleeve V-neck top and matching trousers. Choose from five
-          colours.
+          {fit === "Tops" ? "Short sleeves, a crossover V-neck and a chest pocket." : "Wear your pants with the matching scrub top, or choose another colour."}
         </p>
         <div className="text-xl my-5">{price()}</div>
         Colour — {product.colours.find((c) => c.id === colour)?.name}
@@ -267,7 +270,7 @@ export function Shop({
             How to measure
           </button>
         </div>
-        <div className="sizes grid grid-cols-6 gap-1 mt-3 mb-6">
+        <div className="sizes grid grid-cols-4 sm:grid-cols-7 gap-1 mt-3 mb-6">
           {product.sizes.map((s) => (
             <button
               key={s}
@@ -312,8 +315,7 @@ export function Shop({
             <ChevronDown />
           </summary>
           <p>
-            A crossover neckline, single chest pocket and side pockets in the
-            trousers. The top and trousers come in the same size.
+            Tops and pants are sold individually in three coordinating colours.
           </p>
         </details>
         <details>
@@ -329,9 +331,9 @@ export function Shop({
         </details>
         <Link
           className="switchFit"
-          href={"/" + (fit === "Women" ? "men" : "women") + "?colour=" + colour}
+          href={pieceUrl(style, fit === "Tops" ? "Pants" : "Tops", colour)}
         >
-          View the {fit === "Women" ? "men" : "women"}&rsquo;s fit{" "}
+          Shop matching {fit === "Tops" ? "pants" : "tops"}{" "}
           <ChevronRight size={16} />
         </Link>
       </div>
@@ -357,9 +359,9 @@ export function Summary({
             className="object-cover object-top self-start"
           />
           <div className="grow">
-            {product.name}
+            {pieceName(i.style, i.fit)}
             <p>
-              {i.fit} · {product.colours.find((c) => c.id === i.colour)?.name} ·{" "}
+              {product.colours.find((c) => c.id === i.colour)?.name} ·{" "}
               {i.size}
             </p>
             <div className="flex justify-between items-center mt-2">

@@ -1,20 +1,22 @@
-import { notFound } from "next/navigation";
-import { fits, product } from "../catalog";
+import { notFound, redirect } from "next/navigation";
+import { fits, pieceName, styleFrom, product } from "../catalog";
 import Store from "../store";
 
 function collection(slug: string) {
+  if (slug === "women") redirect("/#collections");
   return fits.find((f) => f.toLowerCase() === slug) ?? notFound();
 }
 
-export async function generateMetadata({ params }: PageProps<"/[fit]">) {
-  return { title: collection((await params).fit) + "’s Scrubs | SO BEAU" };
+export async function generateMetadata({ params, searchParams }: PageProps<"/[fit]">) {
+  return { title: pieceName(styleFrom((await searchParams).style), collection((await params).fit)) + " | SO BEAU" };
 }
 export default async function Collection({
   params,
   searchParams,
 }: PageProps<"/[fit]">) {
   const fit = collection((await params).fit);
-  const requested = (await searchParams).colour;
+  const { colour: requested, style: styleParam } = await searchParams;
+  const style = styleFrom(styleParam);
   const colour = product.colours.find((c) => c.id === requested)?.id;
-  return <Store key={fit + colour} collection={fit} colour={colour} />;
+  return <Store key={fit + style + colour} style={style} collection={fit} colour={colour} />;
 }

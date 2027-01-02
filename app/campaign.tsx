@@ -1,55 +1,41 @@
-import Image from "next/image";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+﻿"use client";
+
+import { useEffect, useRef, useState } from "react";
+import Link from "./store-link";
+import { pieceUrl } from "./catalog";
+
+const slides = [
+  { title: "NEW DROP", line: "SO YOU. SO BEAU.", action: "Shop the drop", href: "#collections" },
+  { title: "AVERY", line: "A V-NECK IN FOREST GREEN.", action: "Shop the Avery Top", href: pieceUrl("Avery", "Tops", "forest") },
+  { title: "MEREDITH", line: "MAKE MINE WINE.", action: "Shop the Meredith Pant", href: pieceUrl("Meredith", "Pants", "wine") },
+];
 
 export function Campaign() {
+  const [index, setIndex] = useState(0);
+  const hero = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const timer = window.setInterval(() => {
+      if (motion.matches || document.hidden || hero.current?.matches(":focus-within")) return;
+      setIndex(current => (current + 1) % slides.length);
+    }, 6000);
+    return () => clearInterval(timer);
+  }, []);
+  const slide = slides[index];
   return (
-    <section id="home" aria-label="SO BEAU campaign">
-      <div className="heroCopy">
-        <div className="eyebrow">Premium Medical Apparel</div>
-
-        <h1>
-          <span className="headlineLine">
-            <span>Designed</span> <span>for</span> <span>Care.</span>
-          </span>{" "}
-          <span className="headlineLine">
-            <span>Crafted</span> <span>for</span>{" "}
-            <em>
-              Confidence.
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 240 14"
-                preserveAspectRatio="none"
-              >
-                <path
-                  d="M2 12 Q101 -4 237 7 Q128 3 2 12Z"
-                  fill="currentColor"
-                />
-              </svg>
-            </em>
-          </span>
-        </h1>
-        <p>
-          Discover thoughtfully designed medical scrubs that bring together
-          comfort, functionality, and understated elegance. Made for
-          professionals who care for others.
-        </p>
-        <div className="actions">
-          <a className="cta" href="#collections">
-            Explore Collection <ArrowRight />
-          </a>
-          <a className="discover" href="#about">
-            Discover SO BEAU <ArrowUpRight size={16} />
-          </a>
+    <section id="home" ref={hero} data-campaign={index} aria-label="Featured collections" aria-roledescription="carousel">
+      <div className="drop-copy">
+        <div key={slide.title} className="campaign-message">
+          <h1>{slide.title}</h1>
+          <p>{slide.line}</p>
+          <Link className="drop-button" href={slide.href}>{slide.action}</Link>
         </div>
-      </div>
-      <div className="campaignPhoto">
-        <Image
-          src="/au/hero-physician.webp"
-          alt="Smiling physician in navy blue scrubs with a stethoscope"
-          fill
-          unoptimized
-          preload
-        />
+        <div className="campaign-dots" role="group" aria-label="Select a campaign">
+          {slides.map((item, i) => (
+            <button key={item.title} aria-label={"Show " + item.title} aria-pressed={index === i}
+              onClick={() => setIndex(i)} />
+          ))}
+        </div>
       </div>
     </section>
   );

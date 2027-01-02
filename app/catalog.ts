@@ -1,16 +1,23 @@
-export const fits = ["Men", "Women"] as const;
+export const fits = ["Tops", "Pants"] as const;
 export type Fit = (typeof fits)[number];
+export const garmentNames = { Tops: "Women’s Scrub Top", Pants: "Women’s Scrub Pants" } as const;
+export const styles = ["Avery", "Meredith"] as const;
+export type Style = (typeof styles)[number];
+export const styleFrom = (value: unknown): Style =>
+  styles.find(style => style.toLowerCase() === value) ?? "Avery";
+export const pieceName = (style: Style, fit: Fit) => style + (fit === "Tops" ? " Top" : " Pant");
+export const pieceUrl = (style: Style, fit: Fit, colour: string) =>
+  "/" + fit.toLowerCase() + "?style=" + style.toLowerCase() + "&colour=" + colour;
+export const countries = ["Australia", "New Zealand"] as const;
+export type Country = (typeof countries)[number];
 export const product = {
-  name: "The Essential Scrub",
-  price: 2499,
-  currency: "INR",
-  sizes: ["XS", "S", "M", "L", "XL", "XXL"],
+  price: 41.03,
+  currency: "AUD",
+  sizes: ["XS", "S", "M", "L", "XL", "XXL", "XXXL"],
   colours: [
     { name: "Forest Green", hex: "#214335", id: "forest" },
-    { name: "Black", hex: "#202020", id: "black" },
     { name: "Navy Blue", hex: "#202942", id: "navy" },
     { name: "Wine / Burgundy", hex: "#59182a", id: "wine" },
-    { name: "Grey", hex: "#77777a", id: "grey" },
   ],
 };
 export const featuredColour = product.colours.find((c) => c.id === "navy")!;
@@ -19,18 +26,20 @@ export const business = {
   phone: "",
   location: "",
   instagram: "",
+  tiktok: "",
+  facebook: "",
 };
-export type Item = { fit: Fit; colour: string; size: string; qty: number };
+export type Item = { fit: Fit; style: Style; colour: string; size: string; qty: number };
 export const photo = (fit: Fit, id: string) =>
-  "/au/" + fit + "-" + id + ".webp";
-export const keyOf = (i: Item) => [i.fit, i.colour, i.size].join("-");
+  "/au/" + (fit === "Tops" ? "Women" : "Pants") + "-" + id + ".webp";
+export const keyOf = (i: Item) => [i.style, i.fit, i.colour, i.size].join("-");
 export const total = (items: Item[]) =>
   items.reduce((sum, i) => sum + i.qty, 0);
 export const price = (qty = 1) =>
-  new Intl.NumberFormat("en-IN", {
+  new Intl.NumberFormat("en-AU", {
     style: "currency",
     currency: product.currency,
-    maximumFractionDigits: 0,
+    currencyDisplay: "code",
   }).format(product.price * qty);
 export function readBag(): Item[] {
   try {
@@ -38,12 +47,13 @@ export function readBag(): Item[] {
     return data.filter(
       (i: Item) =>
         i &&
+        (i.style === undefined || styles.includes(i.style)) &&
         fits.includes(i.fit) &&
         product.sizes.includes(i.size) &&
         product.colours.some((c) => c.id === i.colour) &&
         Number.isSafeInteger(i.qty) &&
         i.qty > 0,
-    );
+    ).map((i: Item) => ({ ...i, style: i.style ?? "Avery" }));
   } catch {
     return [];
   }

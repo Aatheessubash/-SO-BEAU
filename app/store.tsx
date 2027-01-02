@@ -5,16 +5,20 @@ import Image from "next/image";
 import {
   ArrowRight,
   Search,
+  Globe,
+  Check,
   ShoppingBag,
   Menu,
   X,
   ChevronDown,
-  ArrowUp,
   ArrowUpRight,
 } from "lucide-react";
 import { inView, motion, MotionConfig } from "framer-motion";
 import {
   fits,
+  countries, type Country,
+  garmentNames,
+  styles, pieceName, pieceUrl, type Style,
   featuredColour,
   photo,
   product,
@@ -25,25 +29,33 @@ import {
   type Fit,
   type Item,
 } from "./catalog";
-import { Shop, Summary, Thumbnail } from "./shop";
+import { Shop, Summary } from "./shop";
+import { ShopNavigation, StyleLinks } from "./shop-navigation";
 import { Collections } from "./collections";
 import { Campaign } from "./campaign";
+import { CommunityReviews } from "./community";
+import { FooterSocials } from "./footer-socials";
 import { Details } from "./forms";
 
 const initial: Item = {
-  fit: "Women",
+  fit: "Tops",
+  style: "Avery",
   size: "M",
   qty: 1,
   colour: featuredColour.id,
 };
 const policies = {
+  "Shipping & Returns": "Shipping rates, delivery times and return terms will be published when ordering opens.",
   "Privacy Policy":
     "Your shopping bag is saved in this browser. Remove items to clear it. This preview checks contact and shipping details on your device without submitting them to SO BEAU.",
   "Terms and Conditions":
     "This storefront is a preview. Images and prices are illustrative. Checkout does not create a purchase or collect payment.",
 };
 type Panel =
+  | "Underscrubs"
+  | "Select your location"
   | "How to measure"
+  | "Sobeau Club"
   | "Menu"
   | "Search"
   | "Shopping bag"
@@ -51,18 +63,35 @@ type Panel =
   | keyof typeof policies;
 export default function Store({
   collection,
+  style = "Avery",
   colour,
 }: {
   collection?: Fit;
+  style?: Style;
   colour?: string;
 }) {
+  const [country, setCountry] = useState<Country>("Australia");
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("so-beau-country");
+      setCountry(countries.find(option => option === saved) ?? "Australia");
+    } catch {}
+  }, []);
+  function chooseCountry(option: Country) {
+    setCountry(option);
+    try { localStorage.setItem("so-beau-country", option); } catch {}
+    dismissPanel();
+  }
   const [bag, setBag] = useState<Item[]>([]);
   const [item, set] = useState({
     ...initial,
+    style,
     fit: collection ?? initial.fit,
     colour: colour ?? initial.colour,
   });
   const [panel, open] = useState<Panel | null>(null);
+  const [showOffer, setShowOffer] = useState(true);
+  const [clubPreview, setClubPreview] = useState(false);
   const [direct, setDirect] = useState<Item | null>(null);
 
   const [active, activate] = useState(collection ? "shop" : "home");
@@ -260,6 +289,12 @@ export default function Store({
       <a className="skip" href="#main">
         Skip to content
       </a>
+      {showOffer && (
+        <div className="offer-strip">
+          <button onClick={() => open("Sobeau Club")}>Join Sobeau Club for 10% off your first order</button>
+          <button aria-label="Dismiss offer" onClick={() => setShowOffer(false)}><X size={16} /></button>
+        </div>
+      )}
       <header>
         <Link className="logo" href="/#home" aria-label="SO BEAU home">
           <Image
@@ -279,17 +314,21 @@ export default function Store({
             loading="eager"
           />
         </Link>
-        <nav>{links}</nav>
+        <ShopNavigation />
         <div className="flex">
           <button
-            className="icon"
+            className="icon header-search"
             aria-label="Search"
             onClick={() => {
               open("Search");
             }}
           >
-            <Search />
+            <Search /><span>Search</span>
           </button>
+          <button className="country-trigger" aria-label={"Change location, " + country + " (AUD)"} aria-haspopup="dialog" onClick={() => open("Select your location")}>
+            <Globe size={18} /><span>{country} (AUD)</span>
+          </button>
+
           <button
             ref={bagButton}
             className="icon relative"
@@ -363,7 +402,7 @@ export default function Store({
             <Link href="/#collections">
               <ArrowRight size={16} className="rotate-180" /> Collections
             </Link>
-            <h1>{collection}’s Scrubs</h1>
+            <h1>{pieceName(style, collection)}</h1>
           </div>
         )}
         {collection && (
@@ -439,15 +478,14 @@ export default function Store({
                   {business.location}
                   {social}
                 </address>
-                <div className="quickHelp">
+                <div className="quickHelp" id="faqs">
                   <details>
                     <summary>
-                      What comes in a set?
+                      Can I choose different sizes for my top and pants?
                       <ChevronDown />
                     </summary>
                     <p>
-                      Each set includes a V-neck top and matching trousers in
-                      your selected colour and size.
+                      Yes. Tops and pants are sold separately. Choose a size and colour for each piece.
                     </p>
                   </details>
                   <details>
@@ -472,7 +510,7 @@ export default function Store({
                       <ChevronDown />
                     </summary>
                     <p>
-                      Yes. Add a set, select another colour, then add it to your
+                      Yes. Add one piece, select another colour, then add it to your
                       bag. Each combination has its own quantity control.
                     </p>
                   </details>
@@ -483,48 +521,33 @@ export default function Store({
           </>
         )}
       </main>
-      <footer>
-        <div>
-          <Link className="logo" href="/#home" aria-label="SO BEAU home">
-            <Image
-              src="/so-beau.png"
-              width={324}
-              height={282}
-              alt="SO BEAU"
-              unoptimized
-            />
+      <CommunityReviews />
+      <section className="club-band" aria-labelledby="club-band-title">
+        <div><h2 id="club-band-title">Join the Sobeau Club</h2><p>Get 10% off your first order.</p></div>
+        <form onSubmit={event => { event.preventDefault(); setClubPreview(true); }}>
+          <input type="email" required autoComplete="email" aria-label="Club email address" placeholder="Email address" />
+          <button className="drop-button" type="submit">Subscribe</button>
+          {clubPreview && <small role="status">Email signups and discount codes are coming soon.</small>}
+        </form>
+      </section>
+      <footer className="site-footer">
+        <div className="footer-brand">
+          <Link href="/#home" aria-label="SO BEAU home">
+            <Image src="/so-beau-symbol.png" width={54} height={45} alt="" unoptimized />
+            <Image src="/so-beau-name.png" width={190} height={24} alt="SO BEAU" unoptimized />
           </Link>
-          <p>Medical apparel for everyday care.</p>
+          <p>SO YOU. SO BEAU.</p>
         </div>
-        <div>
-          <strong>Shop</strong>
-          <Link href="/#collections">Collections</Link>
-          {fits.map((f) => (
-            <Link key={f} href={"/" + f.toLowerCase()}>
-              Shop {f}
-            </Link>
-          ))}
-          <Link href="/#contact">Contact</Link>
-        </div>
-        <div>
-          <strong>Information</strong>
-          {Object.keys(policies).map((p) => (
-            <button key={p} onClick={() => open(p as Panel)}>
-              {p}
-            </button>
-          ))}
-          {social}
-        </div>
-        <small>
-          © {new Date().getFullYear()} SO BEAU
-          <button onClick={() => window.scrollTo({ top: 0 })}>
-            Back to top <ArrowUp size={16} />
-          </button>
-        </small>
+        <div><strong>Shop</strong><Link href="/#collections">Shop All</Link><Link href="/tops">Scrub Tops</Link><Link href="/pants">Scrub Pants</Link><button onClick={() => open("Underscrubs")}>Underscrubs</button></div>
+        <div><strong>Sobeau</strong><Link href="/#about">About</Link><Link href="/#contact">Team Orders</Link><Link href="/#community">Community</Link></div>
+        <div><strong>Help</strong><Link href="/#contact">Contact</Link><button onClick={() => open("How to measure")}>Size Guide</button><button onClick={() => open("Shipping & Returns")}>Shipping &amp; Returns</button><Link href="/#faqs">FAQs</Link></div>
+        <FooterSocials />
+        <small><span>© {new Date().getFullYear()} Sobeau</span><span className="footer-legal"><button onClick={() => open("Privacy Policy")}>Privacy Policy</button><button onClick={() => open("Terms and Conditions")}>Terms of Service</button></span></small>
       </footer>
       <dialog
         ref={dialog}
         id="store-drawer"
+        data-club={panel === "Sobeau Club" || undefined}
         data-menu={panel === "Menu" ? true : undefined}
         onTouchStart={(event) => {
           const finger = event.touches[0];
@@ -574,6 +597,34 @@ export default function Store({
             <X />
           </button>
         </div>
+        {panel === "Underscrubs" && (
+          <div><p>Underscrubs are currently unavailable.</p><Link className="underline" href="/#collections" onClick={dismissPanel}>Shop the women&apos;s collection</Link></div>
+        )}
+        {panel === "Select your location" && (
+          <div className="location-picker">
+            <h3>{country} (AUD)</h3>
+            <p>Your selected location is {country}. Your order currency is Australian dollars (AUD).</p>
+            <h4>Asia Pacific</h4>
+            {countries.map(option => (
+              <button key={option} aria-pressed={country === option} onClick={() => chooseCountry(option)}>
+                <span>{option} (AUD)</span>{country === option && <Check size={18} />}
+              </button>
+            ))}
+          </div>
+        )}
+        {panel === "Sobeau Club" && (
+          <div className="club-copy">
+            <h3>New scrubs?<br />Take 10% off.</h3>
+            <p>Join the Sobeau Club for 10% off your first order.</p>
+            <form onSubmit={(event) => { event.preventDefault(); setClubPreview(true); }}>
+              <input type="email" required autoComplete="email" aria-label="Email address" placeholder="Email address" />
+              <button className="drop-button" type="submit">Get my 10% off</button>
+            </form>
+            {clubPreview && <p role="status">This storefront is in preview. Email signups and discount codes are coming soon.</p>}
+            <small>By joining, you agree to receive marketing emails from Sobeau. Unsubscribe anytime.</small>
+            <button className="privacy-link" onClick={() => open("Privacy Policy")}>Privacy Policy</button>
+          </div>
+        )}
         {panel === "How to measure" && (
           <div className="measure">
             <p>
@@ -602,7 +653,8 @@ export default function Store({
         )}
         {panel === "Menu" && (
           <>
-            <nav aria-label="Mobile navigation">{links}</nav>
+            <nav aria-label="Mobile navigation">{links}<Link href="/#community" onClick={dismissPanel}>Community</Link></nav>
+            <div className="mobile-styles"><StyleLinks onChoose={dismissPanel} /></div>
             <div className="menuTools">
               <button
                 onClick={() => {
@@ -621,9 +673,9 @@ export default function Store({
         )}
         {panel === "Search" && (
           <SearchPanel
-            onChoose={(fit, id) => {
+            onChoose={(fit, style, id) => {
               open(null);
-              if (collection === fit) set({ ...initial, fit, colour: id });
+              if (collection === fit) set({ ...initial, fit, style, colour: id });
             }}
           />
         )}{" "}
@@ -674,7 +726,7 @@ export default function Store({
           <>
             <h3>Order summary</h3>
             <Summary items={direct ? [direct] : bag} />
-            <Details checkout />
+            <Details country={country} checkout />
             {!direct && (
               <button
                 className="underline"
@@ -696,60 +748,43 @@ export default function Store({
 function SearchPanel({
   onChoose,
 }: {
-  onChoose: (fit: Fit, id: string) => void;
+  onChoose: (fit: Fit, style: Style, id: string) => void;
 }) {
   const [query, search] = useState("");
-  const results = fits
-    .flatMap((fit) => product.colours.map((c) => ({ fit, ...c })))
-    .filter((c) =>
-      query
-        .toLowerCase()
-        .replace(/[^a-z0-9 ]/g, "")
-        .replace(/\b(men|women)s\b/g, "$1")
-        .trim()
-        .split(/\s+/)
-        .every((word) =>
-          (
-            c.fit +
-            " " +
-            product.name +
-            "s " +
-            c.name +
-            (c.id === "grey" ? " gray" : "")
-          )
-            .toLowerCase()
-            .split(" ")
-            .some((w) => w.startsWith(word)),
-        ),
-    );
+  const words = query.toLowerCase().replace(/['’]/g, "").split(/[^a-z0-9]+/).filter(Boolean);
+  const matches = (word: string, terms: string) =>
+    terms.toLowerCase().split(/[^a-z0-9]+/).some(term => term.startsWith(word));
+  const suggestions = styles.flatMap(style => fits.flatMap(fit => {
+    const name = pieceName(style, fit);
+    const terms = [name, fit, garmentNames[fit], "women womens scrubs"].join(" ");
+    const colourWords = words.filter(word => !matches(word, terms));
+    if (!colourWords.length) return [{ label: name, fit, style, id: featuredColour.id }];
+    return product.colours.filter(colour => colourWords.every(word => matches(word, colour.name)))
+      .map(colour => ({ label: colour.name + " " + name, fit, style, id: colour.id }));
+  }));
   return (
     <>
       <input
         type="search"
         aria-label="Search collection"
-        placeholder="Search by fit, scrub or colour"
+        placeholder="Search tops, pants or colours"
         value={query}
         onChange={(e) => search(e.target.value)}
       />
+      <p className="keyword-heading">Suggested keywords</p>
       <span className="sr-only" role="status">
-        {results.length} {results.length === 1 ? "match" : "matches"}
+        {suggestions.length} {suggestions.length === 1 ? "suggestion" : "suggestions"}
       </span>
-      {results.map((c) => (
-        <Link
-          key={c.fit + c.id}
-          className="flex text-left items-center gap-4 line w-full"
-          href={"/" + c.fit.toLowerCase() + "?colour=" + c.id + "#shop"}
-          onClick={() => onChoose(c.fit, c.id)}
-        >
-          <Thumbnail fit={c.fit} colour={c.id} width={56} height={90} />
-          <span>
-            {product.name}
-            <br />
-            {c.fit} · {c.name}
-          </span>
-        </Link>
-      ))}
-      {!results.length && <p>No matches. Try “navy” or “women”.</p>}
+      <ul className="keyword-list">
+        {suggestions.map(({ label, fit, style, id }) => (
+          <li key={label}>
+            <Link href={pieceUrl(style, fit, id) + "#shop"} onClick={() => onChoose(fit, style, id)}>
+              {label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+      {!suggestions.length && <p>No matching keywords.</p>}
     </>
   );
 }

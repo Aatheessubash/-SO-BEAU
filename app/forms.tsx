@@ -1,4 +1,5 @@
 import { useRef, useEffect, useState, type FormEvent } from "react";
+import type { Country } from "./catalog";
 import { Check, ArrowRight } from "lucide-react";
 
 // Replace with the contact API and server-created payment session at launch.
@@ -7,7 +8,7 @@ async function submitPreview(checkout: boolean, _fields: FormData) {
     ? "Details validated. No order was placed or payment taken."
     : "Message validated. This is a preview and nothing was sent.";
 }
-export function Details({ checkout = false }: { checkout?: boolean }) {
+export function Details({ checkout = false, country = "Australia" }: { checkout?: boolean; country?: Country }) {
   const [status, setStatus] = useState("");
   const [review, setReview] = useState<FormData | null>(null);
   const form = useRef<HTMLFormElement>(null);
@@ -85,6 +86,7 @@ export function Details({ checkout = false }: { checkout?: boolean }) {
             required
           />
         </label>
+        {checkout && <label>Shipping country<input name="country" value={country} readOnly /></label>}
         <button className="cta">
           {checkout ? "Review order" : "Preview message"}
           <ArrowRight />
