@@ -31,7 +31,7 @@ import {
 } from "./catalog";
 import { Shop, Summary } from "./shop";
 import { ShopNavigation, StyleLinks } from "./shop-navigation";
-import { Collections } from "./collections";
+import { Collections, DepartmentCollection } from "./collections";
 import { Campaign } from "./campaign";
 import { CommunityReviews } from "./community";
 import { FooterSocials } from "./footer-socials";
@@ -63,10 +63,12 @@ type Panel =
   | keyof typeof policies;
 export default function Store({
   collection,
+  department,
   style = "Avery",
   colour,
 }: {
   collection?: Fit;
+  department?: "Men" | "Women";
   style?: Style;
   colour?: string;
 }) {
@@ -91,6 +93,7 @@ export default function Store({
   });
   const [panel, open] = useState<Panel | null>(null);
   const [showOffer, setShowOffer] = useState(true);
+  const [showContactFaqs, setShowContactFaqs] = useState(false);
   const [clubPreview, setClubPreview] = useState(false);
   const [direct, setDirect] = useState<Item | null>(null);
 
@@ -128,7 +131,7 @@ export default function Store({
   useEffect(() => {
     setBag(readBag());
 
-    if (collection) return;
+    if (collection || department) return;
     const sections = Array.from(document.querySelectorAll("main section"));
     let bounds: { id: string; top: number }[] = [];
     let last = "";
@@ -157,7 +160,7 @@ export default function Store({
       window.removeEventListener("scroll", track);
       window.removeEventListener("resize", track);
     };
-  }, [collection]);
+  }, [collection, department]);
 
   // Save immediately. The flight is cosmetic and never controls navigation.
   useEffect(() => {
@@ -389,9 +392,10 @@ export default function Store({
       <main
         id="main"
         tabIndex={-1}
-        className={collection ? "collectionPage" : undefined}
+        className={collection || department ? "collectionPage" : undefined}
       >
-        {!collection && (
+        {department && <DepartmentCollection department={department} />}
+        {!collection && !department && (
           <>
             <Campaign />
             <Collections />
@@ -399,8 +403,8 @@ export default function Store({
         )}
         {collection && (
           <div className="collectionTitle">
-            <Link href="/#collections">
-              <ArrowRight size={16} className="rotate-180" /> Collections
+            <Link href="/women">
+              <ArrowRight size={16} className="rotate-180" /> Women’s collection
             </Link>
             <h1>{pieceName(style, collection)}</h1>
           </div>
@@ -414,7 +418,7 @@ export default function Store({
             buy={buy}
           />
         )}
-        {!collection && (
+        {!collection && !department && (
           <>
             <section id="about">
               <Image
@@ -479,6 +483,11 @@ export default function Store({
                   {social}
                 </address>
                 <div className="quickHelp" id="faqs">
+                  <button type="button" className="contact-faq-toggle" aria-expanded={showContactFaqs}
+                    aria-controls="contact-questions" onClick={() => setShowContactFaqs(!showContactFaqs)}>
+                    Frequently asked questions <ChevronDown size={16} />
+                  </button>
+                  <div id="contact-questions">
                   <details>
                     <summary>
                       Can I choose different sizes for my top and pants?
@@ -514,6 +523,7 @@ export default function Store({
                       bag. Each combination has its own quantity control.
                     </p>
                   </details>
+                  </div>
                 </div>
               </div>
               <Details />

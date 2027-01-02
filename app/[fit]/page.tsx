@@ -1,9 +1,8 @@
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { fits, pieceName, styleFrom, product } from "../catalog";
 import Store from "../store";
 
 function collection(slug: string) {
-  if (slug === "women") redirect("/#collections");
   return fits.find((f) => f.toLowerCase() === slug) ?? notFound();
 }
 

@@ -56,7 +56,7 @@ export function ShopNavigation() {
         </button>
         <div id="women-navigation" className="women-panel" hidden={!expanded}>
           <div className="nav-feature"><Image src="/edition-navy.webp" alt="" fill unoptimized />
-            <Link href="/#collections" onClick={close}>Shop the collection <ArrowUpRight size={18} /></Link>
+            <Link href="/women" onClick={close}>Shop the collection <ArrowUpRight size={18} /></Link>
           </div>
           <StyleLinks onChoose={close} />
           <div className="nav-style"><strong>Shop by piece</strong><Link href="/tops" onClick={close}>Scrub Tops</Link><Link href="/pants" onClick={close}>Scrub Pants</Link></div>

@@ -1,11 +1,5 @@
-import { Inter } from "next/font/google";
 import "./style.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
 export const viewport = { themeColor: "#112640" };
 export const metadata = {
   openGraph: {
@@ -19,7 +13,7 @@ export const metadata = {
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-AU" className={inter.variable} data-scroll-behavior="smooth">
+    <html lang="en-AU" data-scroll-behavior="smooth">
       <body>{children}</body>
     </html>
   );
